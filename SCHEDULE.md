@@ -26,7 +26,7 @@ Classes begin Wednesday, Jan. 27, so week 1 has only a Thursday meeting. Spring 
 | 12 | 4/20, 4/22 | Correlation | [SoccerFouls](activities/SoccerFouls.Rmd), [PG murders and heat](activities/pg_murders_heat.Rmd), spurious correlations | [Lab 12: WMATA Correlation](labs/Lab12_WMATA_Correlation.Rmd) | [HW12: Car Thefts and Population](homework/HW12_CarThefts_Correlation.Rmd); project data check-in |
 | 13 | 4/27, 4/29 | Simple regression | Predictions, [MathScoresRegression](activities/MathScoresRegression.Rmd) | [Lab 13: Math Scores](labs/Lab13_SchoolMathScores.Rmd) | Project progress memo |
 | 14 | 5/4, 5/6 | Multiple and logistic regression | Judges and daughters, [FootballWins](activities/FootballWins.Rmd) | [Lab 14: Multiple Regression](labs/Lab14_MultipleRegression.Rmd) | Project draft |
-| 15 | Tue 5/11 | AI and the big ideas | Discussion and project workshop | — | Final project due during finals week |
+| 15 | Tue 5/11 | AI and the big ideas | Discussion and project workshop | — | Final project due Tuesday, May 18 |
 
 Every activity has a matching file in [`explainers/`](explainers/) that walks through its code.
 

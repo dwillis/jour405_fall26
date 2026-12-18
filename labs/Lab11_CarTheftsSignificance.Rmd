@@ -1,7 +1,35 @@
 ---
-title: "HW10: Significance Testing & Effect Size"
+title: "Lab 11: Significance Testing & Effect Size"
 name: REPLACE WITH YOUR NAME
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **hypothesis testing and effect size**. Answer these briefly before starting the lab.
+
+**R1.** What is a null hypothesis? Write one for the question: did a new policing program change response times?
+
+ANSWER HERE
+
+**R2.** What does a p-value of 0.03 mean, in plain English?
+
+ANSWER HERE
+
+**R3.** Why can a result be statistically significant but not matter much? What measures how much it matters?
+
+ANSWER HERE
+
+**R skill.** Run the t-test below, which compares two small groups of home prices. Find the p-value and the confidence interval in the output.
+
+```{r}
+before <- c(310, 295, 330, 305, 290, 315)
+after <- c(335, 340, 320, 350, 330, 345)
+t.test(after, before)
+```
+
+## Lab
 
 You previously calculated the mean, margin of error and confidence interval for monthly car thefts in Prince George's County. Your editor now wants to know: it _looks_ like car thefts are decreasing lately, but is that change real, and how big is it? In this assignment, you'll use significance testing and effect size to answer those questions. Load the tidyverse and the data to get started.
 

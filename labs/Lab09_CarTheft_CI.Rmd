@@ -1,7 +1,33 @@
 ---
-title: "HW9: Car Theft Confidence Intervals & Margin of Error"
+title: "Lab 9: Car Theft Confidence Intervals & Margin of Error"
 name: REPLACE WITH YOUR NAME
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **confidence intervals**. Answer these briefly before starting the lab.
+
+**R1.** What does a 95% confidence interval tell you, and what does it not tell you?
+
+ANSWER HERE
+
+**R2.** How is the standard error related to the standard deviation and the sample size?
+
+ANSWER HERE
+
+**R3.** What happens to a confidence interval when the sample size gets larger?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's sleep data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/sleep_data.csv and calculate the mean, standard deviation and number of rows in a single `summarize()`.
+
+```{r}
+
+```
+
+## Lab
 
 Your editor wants to know what a "typical" month of car thefts looks like in Prince George's County. Not just the average — she wants to know how confident you can be in that number. Using monthly figures, confidence intervals and margin of error, you'll come up with an answer and decide whether the data supports a clear story. As with the previous homework, provide answers in this notebook when prompted and you will have to fill in values where you see REPLACE_ME. Get started by loading the tidyverse in a new R block.
 

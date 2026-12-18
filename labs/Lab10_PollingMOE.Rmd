@@ -1,5 +1,5 @@
 ---
-title: "HW10: Polling Fundamentals & Margin of Error"
+title: "Lab 10: Polling Fundamentals & Margin of Error"
 name: REPLACE WITH YOUR NAME
 ---
 
@@ -7,6 +7,32 @@ name: REPLACE WITH YOUR NAME
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 library(tidyverse)
 ```
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **polls, margin of error and weighting**. Answer these briefly before starting the lab.
+
+**R1.** A poll shows Candidate A at 48% and Candidate B at 45%, with a margin of error of plus or minus 3 points. Is A ahead? Explain.
+
+ANSWER HERE
+
+**R2.** Why do pollsters weight survey responses?
+
+ANSWER HERE
+
+**R3.** Name two things besides sample size that can make a poll wrong.
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's nonvoter survey from https://raw.githubusercontent.com/dwillis/jour405_files/refs/heads/main/nonvoters_data.csv and use `count()` on one of its categorical columns. Then add `sort = TRUE`.
+
+```{r}
+
+```
+
+## Lab
 
 ## Introduction: Why Journalists Need to Understand Polls
 

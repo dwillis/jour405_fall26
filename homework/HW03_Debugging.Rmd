@@ -1,0 +1,181 @@
+---
+title: "HW3: Debugging"
+---
+
+Every R user, from beginners to professionals, spends a lot of time fixing code that doesn't work. The skill isn't avoiding errors; it's reading them. This assignment gives you ten pieces of broken code. Each one contains a single mistake, the kind you'll make yourself this semester.
+
+For each problem:
+
+1. Run the broken block and read what R tells you.
+2. Copy the error message (or, if there isn't one, describe what's wrong with the output).
+3. Explain in one sentence what went wrong.
+4. Write the corrected code in the empty block below it and run it.
+
+Work through the problems in order and run each fix before moving on: later problems need the tidyverse and the data that your earlier fixes load.
+
+The broken blocks are marked `error=TRUE` so this file will still knit. **Don't change the broken blocks.** Put your fix in the empty block.
+
+`tipsheet.Rmd` in the main folder describes most of these mistakes. If you get stuck, read it.
+
+### Problem 1
+
+```{r error=TRUE}
+library(Tidyverse)
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 2
+
+```{r error=TRUE}
+wh_salaries <- read_csv(https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/white_house_salaries_2026.csv)
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 3
+
+You'll need Problem 2 fixed before this one will work properly.
+
+```{r error=TRUE}
+wh_salaries |>
+  filter(STATUS = "Employee")
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 4
+
+```{r error=TRUE}
+wh_salaries |>
+  filter(status == "Employee")
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 5
+
+```{r error=TRUE}
+wh_salaries |>
+  filter(STATUS == Detailee)
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 6
+
+```{r error=TRUE}
+wh_salaries |>
+  summarize(mean_salary = mean(SALARY)
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 7
+
+```{r error=TRUE}
+wh_salaries
+  |> arrange(desc(SALARY))
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 8
+
+```{r error=TRUE}
+wh_salaries |>
+  filter(SALARY > 0)
+
+wh_paid |>
+  summarize(median_salary = median(SALARY))
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 9
+
+```{r error=TRUE}
+umd_fees <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/umd_fees.csv")
+
+umd_fees |>
+  mutate(pct_change = (Fall 2026 - Fall 2021) / Fall 2021 * 100)
+```
+
+**Error message:** ANSWER HERE
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Problem 10
+
+This one runs without an error, but the answer is wrong. Compare it with the formula for percent change from week 2.
+
+```{r error=TRUE}
+umd_fees |>
+  mutate(pct_change = (`Fall 2026` - `Fall 2021`) / `Fall 2026` * 100)
+```
+
+**What went wrong:** ANSWER HERE
+
+```{r}
+
+```
+
+### Reflection
+
+Which of these mistakes do you think you're most likely to make? What will you look for first the next time you see that error message? Add the answer to your cookbook as this week's "mistake to avoid."
+
+ANSWER HERE
+
+When you are done, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

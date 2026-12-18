@@ -1,5 +1,5 @@
 ---
-title: "Identifying Schools with Biggest Differences in Math Test Scores, Part 2"
+title: "Lab 13: Poverty and Math Scores in Montgomery County, Md."
 author: "YOUR NAME"
 ---
 
@@ -8,6 +8,32 @@ knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 options(scipen = 999)
 ```
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **simple regression**. Answer these briefly before starting the lab.
+
+**R1.** In a regression, what do the intercept and the slope each mean?
+
+ANSWER HERE
+
+**R2.** What does R-squared tell you about a model?
+
+ANSWER HERE
+
+**R3.** What is a residual, and why might the schools with the biggest residuals be worth a reporter's call?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's Montgomery County, Pa., data from https://raw.githubusercontent.com/dwillis/jour405_files/refs/heads/main/montgomery_pa.csv, run `glimpse()`, and write the `lm()` call you used on Tuesday from memory.
+
+```{r}
+
+```
+
+## Lab
 
 ### Introduction
 

@@ -1,0 +1,187 @@
+---
+title: "Working with Data in R: Restaurant Inspections"
+---
+
+Most of what we do in R comes down to a handful of verbs: pick the columns you need, keep the rows you care about, sort them, add new columns, and summarize by group. Today we'll practice each one with two years of Montgomery County restaurant and food-service inspections, asking the kinds of questions a local reporter would ask.
+
+Open `explainers/RVerbs_Explainer.Rmd` alongside this file. It explains every piece of code below.
+
+Each task has code we'll run together, followed by a **Your turn** block that you write yourself.
+
+### Task 1: Load the tidyverse
+
+```{r}
+library(tidyverse)
+```
+
+### Task 2: Load the data and look at it
+
+The data covers inspections from October 2022 through October 2024. Each row is one inspection, so the same restaurant can appear many times.
+
+```{r}
+inspections <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/montco_inspections.csv")
+
+glimpse(inspections)
+```
+
+Look at the column names. Several of them, like `Inspection Date`, have spaces in them. To use those in code, you have to wrap them in backticks: `` `Inspection Date` ``.
+
+How many inspections are in the data? What do you think `compliance_score` measures?
+
+ANSWER HERE
+
+### Task 3: `select()` the columns you need
+
+We don't need every column. `select()` keeps the ones we name, in the order we name them.
+
+```{r}
+inspections_small <- inspections |>
+  select(Name, City, `Inspection Date`, `Inspection Type`, compliance_score, letter_grade)
+
+inspections_small
+```
+
+**Your turn:** Make a dataframe called `inspection_points` that keeps only `Name`, `critical_points` and `total_points`.
+
+```{r}
+
+```
+
+### Task 4: `filter()` for the rows you care about
+
+`filter()` keeps only the rows where a condition is true. Note the double equals sign: `==` asks "is this equal to?" A single `=` won't work here.
+
+```{r}
+inspections_small |>
+  filter(letter_grade == "F")
+```
+
+You can combine conditions. A comma (or `&`) means both must be true:
+
+```{r}
+inspections_small |>
+  filter(City == "SILVER SPRING", compliance_score < 80)
+```
+
+To match any of several values, use `%in%`:
+
+```{r}
+inspections_small |>
+  filter(letter_grade %in% c("D", "F"))
+```
+
+**Your turn:** Find every inspection in Bethesda that got a C, D or F.
+
+```{r}
+
+```
+
+How many did you find? What would you want to know about these places before writing about them?
+
+ANSWER HERE
+
+### Task 5: `arrange()` to sort
+
+`arrange()` sorts from smallest to largest. Wrap a column in `desc()` to sort from largest to smallest.
+
+```{r}
+inspections_small |>
+  arrange(compliance_score)
+```
+
+**Your turn:** Show the Rockville inspections with the lowest compliance scores first. You'll need both `filter()` and `arrange()`, connected with a pipe.
+
+```{r}
+
+```
+
+### Task 6: `mutate()` to add columns
+
+`mutate()` creates a new column from existing ones. Here we pull the year out of the inspection date and flag inspections that scored below 80.
+
+```{r}
+inspections_small <- inspections_small |>
+  mutate(
+    year = year(`Inspection Date`),
+    low_score = compliance_score < 80
+  )
+
+inspections_small
+```
+
+Notice that we saved the result back to `inspections_small`. If you don't assign the result with `<-`, R shows it to you and then forgets it.
+
+**Your turn:** Using the full `inspections` dataframe, add a column called `pct_critical` that shows what percentage of `total_points` came from `critical_points`.
+
+```{r}
+
+```
+
+### Task 7: `count()` to tally
+
+`count()` tells you how many rows have each value. `sort = TRUE` puts the biggest groups first.
+
+```{r}
+inspections_small |>
+  count(letter_grade)
+```
+
+```{r}
+inspections_small |>
+  count(City, sort = TRUE)
+```
+
+**Your turn:** Count the inspections by `Inspection Type`, largest first. Which types do you think are routine, and which happen because someone complained?
+
+```{r}
+
+```
+
+ANSWER HERE
+
+### Task 8: `group_by()` and `summarize()`
+
+`count()` is a shortcut for one particular summary. `group_by()` plus `summarize()` lets you calculate anything for each group. Here we calculate, for each city, the number of inspections, the average and median score, and the percentage that got an A.
+
+```{r}
+city_scores <- inspections_small |>
+  group_by(City) |>
+  summarize(
+    inspections = n(),
+    mean_score = mean(compliance_score),
+    median_score = median(compliance_score),
+    pct_a = mean(letter_grade == "A") * 100
+  ) |>
+  filter(inspections >= 100) |>
+  arrange(mean_score)
+
+city_scores
+```
+
+`mean(letter_grade == "A")` works because R treats `TRUE` as 1 and `FALSE` as 0, so the mean of a true/false column is the share that are true.
+
+We dropped cities with fewer than 100 inspections. Why might a reporter do that?
+
+ANSWER HERE
+
+**Your turn:** Group by `year` and calculate the number of inspections and the percentage with a low score. Did things get better or worse? Remember that the data starts in October 2022 and ends in October 2024. Which comparison is fair: the number of inspections or the percentage?
+
+```{r}
+
+```
+
+ANSWER HERE
+
+### Task 9: Put it together
+
+**Your turn:** Which individual establishments had the most inspections that earned something other than an A? Filter, then group by `Name`, count, and sort. Show the top 10.
+
+```{r}
+
+```
+
+Pick one name from your list. What questions would you need to answer before you could call it one of the county's worst restaurants? Think about the `Inspection Type` column: are complaint inspections a random sample of restaurants?
+
+ANSWER HERE
+
+When you are done, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub.

@@ -1,0 +1,142 @@
+---
+title: "JOUR405 Practice Midterm"
+---
+
+This practice exam covers weeks 1 through 7: loading and exploring data, percent change, rates, percentiles, mean and standard deviation, histograms, z-scores, probability, and sampling. It is about the same length and difficulty as the real midterm. You may use your cookbook, the explainers and your own past work.
+
+There are two datasets:
+
+- **Campus crime:** crimes reported on University System of Maryland campuses each year from 2015 to 2024, from the U.S. Department of Education.
+- **Men's college lacrosse:** results of Division I men's lacrosse games from 2020 through 2025, one row per team per game.
+
+Write your code in the empty blocks and your answers where it says ANSWER HERE. Points are listed for each task; the total is 100.
+
+### Task 1: Load the tidyverse and the data (5 points)
+
+Load the tidyverse. Then load the campus crime data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/usm_oncampus_crime_2015_2024.csv into a dataframe called `campus_crime`, and the lacrosse data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/mlax_matches.csv into a dataframe called `lax`.
+
+```{r}
+
+```
+
+## Part 1: Campus crime
+
+Each row in `campus_crime` is one campus of one university in one year. Some universities report several campuses. The column `source_enrollment_total` is the university's total enrollment, repeated on every campus row. `VEHIC` is motor vehicle thefts and `BURGLA` is burglaries.
+
+### Task 2: One row per university per year (10 points)
+
+Use `group_by()` and `summarize()` to create a dataframe called `univ_crime` with one row for each university (`institution_name`) and year (`crime_year`). It should have three new columns:
+
+- `enrollment`: the university's enrollment. Since it's the same on every campus row, use `first(source_enrollment_total)`.
+- `vehicle_thefts`: the total of `VEHIC` across the university's campuses.
+- `burglaries`: the total of `BURGLA` across the university's campuses.
+
+```{r}
+
+```
+
+Why would adding up `source_enrollment_total` with `sum()` give you the wrong enrollment?
+
+ANSWER HERE
+
+### Task 3: Rates (10 points)
+
+Using `univ_crime`, keep only 2024 and add a column called `theft_rate` with vehicle thefts per 1,000 students. Sort from highest to lowest rate.
+
+```{r}
+
+```
+
+Which university has the highest rate? Is it also the one with the most thefts? Why do reporters use rates for comparisons like this?
+
+ANSWER HERE
+
+### Task 4: Percent change (10 points)
+
+For the University of Maryland-College Park, calculate the percent change in vehicle thefts from 2015 to 2024. You can do this by filtering `univ_crime` and doing the math in R, or by finding the two numbers and calculating it in a code block.
+
+```{r}
+
+```
+
+Write one sentence you could put in a story, using the percent change and the two raw numbers.
+
+ANSWER HERE
+
+### Task 5: Percentiles (5 points)
+
+Using your 2024 rates from Task 3, add a column showing each university's `percent_rank()` for `theft_rate`, multiplied by 100. What percentile is College Park in? Why is a percentile less useful with this few universities?
+
+```{r}
+
+```
+
+ANSWER HERE
+
+## Part 2: Lacrosse
+
+### Task 6: Describe the distribution (10 points)
+
+Calculate the mean, median and standard deviation of `goals` for every row in `lax`.
+
+```{r}
+
+```
+
+Now make a histogram of `goals` with a `binwidth` of 1, and add a vertical line at the mean.
+
+```{r}
+
+```
+
+Describe the shape of the distribution. Is it roughly normal, or skewed? What does the standard deviation tell you about a typical game?
+
+ANSWER HERE
+
+### Task 7: Z-scores (15 points)
+
+Add a column called `z_goals` to `lax` with the z-score for each game's `goals`, using the mean and standard deviation for all games. Then filter for Maryland's games (`team == "Maryland"`) and show the games with a z-score above 2 or below -2, along with the date, opponent and goals.
+
+```{r}
+
+```
+
+Pick one of those games. Explain what its z-score means in plain English.
+
+ANSWER HERE
+
+### Task 8: Probability (15 points)
+
+If goals followed a normal distribution with the mean and standard deviation you calculated in Task 6, what is the probability that a team scores 15 or more goals in a game? Use `pnorm()`. (Hint: `pnorm()` gives you the probability of being *below* a value.)
+
+```{r}
+
+```
+
+Now calculate the actual share of games in `lax` where a team scored 15 or more goals.
+
+```{r}
+
+```
+
+How close are the two numbers? What does that tell you about whether the normal distribution is a good model for goals?
+
+ANSWER HERE
+
+### Task 9: Sampling (15 points)
+
+Treat `lax` as the population. Use `set.seed(405)`, then take a random sample of 30 games with `sample_n()` and calculate the sample's mean goals. Then do the same with a sample of 300 games.
+
+```{r}
+
+```
+
+Compare both sample means with the population mean from Task 6. Which is closer? If you took 1,000 samples of 30 games each and made a histogram of their means, what shape would you expect, and why?
+
+ANSWER HERE
+
+### Task 10: Put it in a story (5 points)
+
+Your editor wants one paragraph on either campus vehicle thefts or lacrosse scoring. Write it using at least two numbers from your work above, and include one sentence about what the numbers can't tell you.
+
+ANSWER HERE

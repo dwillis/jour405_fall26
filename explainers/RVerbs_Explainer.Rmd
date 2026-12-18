@@ -1,0 +1,191 @@
+---
+title: "RVerbs Activity: Code Explainer"
+---
+
+This document walks through the code in the RVerbs activity, which uses Montgomery County restaurant inspections to practice the core tidyverse verbs: `select()`, `filter()`, `arrange()`, `mutate()`, `count()`, `group_by()` and `summarize()`.
+
+## Loading and looking at the data
+
+```
+library(tidyverse)
+inspections <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/montco_inspections.csv")
+glimpse(inspections)
+```
+
+- `library(tidyverse)` loads the tidyverse packages, including dplyr (the verbs below), readr (`read_csv()`), ggplot2 and lubridate. Run it once at the top of every notebook.
+- `read_csv()` reads a CSV file, here straight from a URL, and `<-` saves it as a dataframe called `inspections`. The URL goes in quotes.
+- `glimpse()` lists every column with its type (`<chr>` for text, `<dbl>` for numbers, `<date>` for dates) and its first few values. It's the fastest way to learn what's in a new dataset.
+
+## The pipe: `|>`
+
+```
+inspections_small |>
+  filter(letter_grade == "F")
+```
+
+The pipe takes whatever is on its left and hands it to the function on its right as the first argument. Read it as "and then": take `inspections_small`, *and then* filter it. You can chain as many steps as you like:
+
+```
+inspections_small |>
+  filter(City == "ROCKVILLE") |>
+  arrange(compliance_score)
+```
+
+Each line ends with `|>` so R knows the command continues on the next line. If you put the pipe at the start of a line instead, R thinks the previous line was a complete command and gives you an error.
+
+## Picking columns with `select()`
+
+```
+inspections_small <- inspections |>
+  select(Name, City, `Inspection Date`, `Inspection Type`, compliance_score, letter_grade)
+```
+
+`select()` keeps only the columns you list, in that order. Column names don't go in quotes. Names with spaces need backticks.
+
+You can also drop a column by putting a minus sign in front of it: `select(-max_total_points)`.
+
+## Keeping rows with `filter()`
+
+```
+inspections_small |>
+  filter(City == "SILVER SPRING", compliance_score < 80)
+```
+
+`filter()` keeps the rows where every condition is `TRUE`. The comparison operators are:
+
+| Operator | Means |
+|---|---|
+| `==` | equal to |
+| `!=` | not equal to |
+| `<`, `>` | less than, greater than |
+| `<=`, `>=` | less than or equal to, greater than or equal to |
+| `%in%` | matches any value in a list |
+
+Text values such as `"SILVER SPRING"` go in quotes and must match exactly, including capitalization. This dataset stores city names in capital letters, so `"Silver Spring"` would return nothing.
+
+A comma between conditions means *and*. For *or*, use `|`:
+
+```
+filter(letter_grade == "D" | letter_grade == "F")
+```
+
+`%in%` is a shorter way to write the same thing:
+
+```
+filter(letter_grade %in% c("D", "F"))
+```
+
+## Sorting with `arrange()`
+
+```
+inspections_small |>
+  arrange(compliance_score)
+```
+
+`arrange()` sorts from smallest to largest (or A to Z). Wrap the column in `desc()` to reverse it: `arrange(desc(compliance_score))`.
+
+## Adding columns with `mutate()`
+
+```
+inspections_small <- inspections_small |>
+  mutate(
+    year = year(`Inspection Date`),
+    low_score = compliance_score < 80
+  )
+```
+
+`mutate()` adds new columns, calculated from columns you already have. You can create several at once, separated by commas.
+
+- `year()` comes from the lubridate package, which loads with the tidyverse. It pulls the year out of a date.
+- `compliance_score < 80` is a comparison, so `low_score` is a column of `TRUE` and `FALSE` values.
+
+The `<-` at the top saves the result. Without it, R prints the new table and then throws it away.
+
+## Counting with `count()`
+
+```
+inspections_small |>
+  count(City, sort = TRUE)
+```
+
+`count()` groups the rows by a column and counts how many are in each group. The result has the column you counted and a column called `n`. `sort = TRUE` puts the biggest groups first.
+
+## Summarizing groups with `group_by()` and `summarize()`
+
+```
+city_scores <- inspections_small |>
+  group_by(City) |>
+  summarize(
+    inspections = n(),
+    mean_score = mean(compliance_score),
+    median_score = median(compliance_score),
+    pct_a = mean(letter_grade == "A") * 100
+  )
+```
+
+`group_by()` doesn't change how the data looks. It tells the next function to work on each group separately. `summarize()` then collapses each group to one row.
+
+- `n()` counts the rows in each group.
+- `mean()` and `median()` work as they do anywhere else, but now once per city.
+- `mean(letter_grade == "A")` is a common trick. The comparison produces `TRUE` or `FALSE` for each row, R counts `TRUE` as 1 and `FALSE` as 0, and the mean of those is the share of rows that are `TRUE`. Multiplying by 100 makes it a percentage.
+
+Without `group_by()`, `summarize()` gives you a single row for the whole dataset.
+
+## Common mistakes
+
+**Using `=` instead of `==` in `filter()`:**
+
+```
+# Error: "We detected a named input. This usually means that you've used `=` instead of `==`."
+filter(letter_grade = "F")
+
+# Correct:
+filter(letter_grade == "F")
+```
+
+**Forgetting quotes around text values:**
+
+```
+# Error: object 'BETHESDA' not found
+filter(City == BETHESDA)
+
+# Correct:
+filter(City == "BETHESDA")
+```
+
+Without quotes, R looks for an object *named* BETHESDA instead of the text "BETHESDA". Be especially careful with single letters: `filter(letter_grade == F)` doesn't give an error, because R reads `F` as shorthand for `FALSE`. It just returns zero rows, which is harder to notice.
+
+**Matching text with the wrong capitalization:**
+
+```
+# Runs, but returns zero rows:
+filter(City == "Bethesda")
+
+# Correct for this dataset:
+filter(City == "BETHESDA")
+```
+
+When a filter returns nothing, use `count()` on that column to see how the values are actually written.
+
+**Forgetting to save the result:**
+
+```
+inspections_small |> mutate(year = year(`Inspection Date`))
+inspections_small |> count(year)   # Error: object 'year' not found
+
+# Correct:
+inspections_small <- inspections_small |> mutate(year = year(`Inspection Date`))
+inspections_small |> count(year)
+```
+
+**Putting the pipe at the start of a line:**
+
+```
+# Error: unexpected '|>'
+inspections_small
+  |> filter(letter_grade == "F")
+
+# Correct:
+inspections_small |>
+  filter(letter_grade == "F")
+```

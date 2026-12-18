@@ -1,6 +1,32 @@
 ---
-title: "HW2 Prince George's County Crime"
+title: "Lab 2: Prince George's County Crime"
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **loading and exploring data**. Answer these briefly before starting the lab.
+
+**R1.** In your own words, what is the difference between a mean and a median? When would a reporter prefer the median?
+
+ANSWER HERE
+
+**R2.** How do you calculate percent change, and why does it matter which number goes in the denominator?
+
+ANSWER HERE
+
+**R3.** Name one thing you check about a dataset before you calculate anything with it.
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's student fees data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/umd_fees.csv and run `glimpse()` on it. Which columns are numbers and which are text?
+
+```{r}
+
+```
+
+## Lab
 
 In this assignment, we will be working with a dataset reporting the number of crimes by month in Prince George's County, Maryland, for every month in 2024. 
 

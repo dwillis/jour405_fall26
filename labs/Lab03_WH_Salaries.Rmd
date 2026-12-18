@@ -1,0 +1,114 @@
+---
+title: "Lab 3: White House Salaries"
+---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **working with data in r**. Answer these briefly before starting the lab.
+
+**R1.** What does `filter()` do, and how is it different from `select()`?
+
+ANSWER HERE
+
+**R2.** When would you use `group_by()` together with `summarize()`?
+
+ANSWER HERE
+
+**R3.** What is the difference between `=` and `==` in R?
+
+ANSWER HERE
+
+## Lab
+
+In this assignment, we will be working with a dataset containing information about the salaries of White House staffers as of July 2026.
+
+### Task 1: Load the Tidyverse
+
+You will need to load the tidyverse library
+
+```{r}
+```
+
+Then you'll load the data from the web. The URL for the data is: https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/white_house_salaries_2026.csv. You will create a dataframe called `wh_salaries` that contains the data from this URL.
+
+### Task 2: Load the Data and Describe It
+
+```{r}
+```
+### Task 3: Describe the Data
+
+You should examine that dataframe carefully by clicking on it in the Environment tab in RStudio. Write a couple of sentences describing what each column contains. From a reporting standpoint, what stands out to you about this data? Are there any salary values that will cause problems for analysis?
+
+ANSWER HERE
+
+### Task 4: Calculate the Mean and Median of the Salaries
+
+Write code to calculate the mean and median of the salaries in the dataset using the `summarize()` function. You don't need to make a new dataframe, just display the results.
+
+```{r}
+
+```
+
+### Task 5: Add in the minimum and maximum salaries
+
+Take the code you just wrote and add in the minimum and maximum salaries (the functions for that are `min()` and `max()`). Your results should show four columns: mean_salary, median_salary, min_salary, max_salary.
+
+```{r}
+
+```
+
+### Task 6: Describe the Results
+
+Write a couple of sentences describing the results of your analysis. What do the mean and median salaries tell you about the data? What do the minimum and maximum salaries tell you? Are there any outliers in the data?
+
+ANSWER HERE
+
+### Task 7: Remove the $0 Salaries
+
+Some staffers are listed with a salary of $0. Use `filter()` to keep only the rows where `SALARY` is greater than 0 and save the result to a new dataframe called `wh_paid`. Then use `nrow()` on both dataframes. How many staffers did you remove?
+
+```{r}
+
+```
+
+ANSWER HERE
+
+### Task 8: Who Earns the Most?
+
+Use `arrange()` and `desc()` to sort `wh_paid` from highest to lowest salary, then use `head(10)` to show the top 10. What job titles show up at the top?
+
+```{r}
+
+```
+
+ANSWER HERE
+
+### Task 9: Compare Groups
+
+The `STATUS` column says whether a person is an employee, a detailee (someone on loan from another agency) or a part-time detailee. Use `group_by()` and `summarize()` on `wh_paid` to calculate, for each status, the number of staffers (`n()`), the mean salary and the median salary.
+
+```{r}
+
+```
+
+What do the results tell you? Why might the two groups differ?
+
+ANSWER HERE
+
+### Task 10: Find a Category of Jobs
+
+Use `filter()` with `str_detect()` to find every paid staffer whose `POSITION_TITLE` contains the word "PRESS". Then calculate how many there are and their median salary. How does that median compare to the median for all paid staffers you calculated earlier?
+
+```{r}
+
+```
+
+ANSWER HERE
+
+### Task 11: Story Idea
+
+Based on the data, what is your best story idea? What is the next step you would take to develop that story idea?
+
+ANSWER HERE

@@ -1,6 +1,32 @@
 ---
-title: "HW4 MD CityCrime"
+title: "Lab 4: Maryland City Crime Rates"
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **rates and percentiles**. Answer these briefly before starting the lab.
+
+**R1.** Why do reporters use rates instead of raw counts to compare places?
+
+ANSWER HERE
+
+**R2.** What does it mean if a county is in the 90th percentile for something?
+
+ANSWER HERE
+
+**R3.** Why multiply a rate by 100,000 (or 1,000) rather than leaving it as a decimal?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's county crime data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/md_annual_crime.csv. Use `arrange(desc())` to sort it by any numeric column and show the top five rows.
+
+```{r}
+
+```
+
+## Lab
 
 In this assignment, we will be working with a dataset of total crimes reported by Maryland cities for two consecutive years. You'll load the data, calculate the violent and property crime rates for each city for both years, and then calculate the percentage change in the crime rates between the two years. You'll also write a short story based on your findings.
 

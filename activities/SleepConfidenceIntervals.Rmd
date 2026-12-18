@@ -12,7 +12,7 @@ The CDC recommends that adults aged 18-25 get at least 7 hours of sleep per nigh
 
 Remember telling us how many hours you slept the night before our first class? That's our data. But we only asked one class, and the reporter wants to say something about *students in general*. Using a **sample** to make a claim about a **population** is exactly what a confidence interval is for.
 
-By the end of this activity you should be able to explain four ideas. You'll use every one of them in HW9:
+By the end of this activity you should be able to explain four ideas. You'll use every one of them in Lab 9:
 
 1. **The margin of error** turns an average into "this number, plus or minus that number."
 2. **A confidence interval** is the range of averages that are believable given our data.
@@ -167,12 +167,12 @@ Write a headline and a one-paragraph lede for a campus news story about student 
 
 ANSWER HERE
 
-### Looking ahead to HW9
+### Looking ahead to Lab 9
 
-In HW9 you'll do the same steps with monthly car thefts in Prince George's County, where each month plays the role of a student:
+In Lab 9 you'll do the same steps with monthly car thefts in Prince George's County, where each month plays the role of a student:
 
-* **Task 3 above → HW9 Task 4:** calculate the standard error and margin of error in one `summarize()`.
-* **Task 4 above → HW9 Task 5:** build the interval and check a county official's claims against it.
-* **Task 6 above → HW9 Task 6:** chart the data with the interval.
-* **Task 7 above → HW9 Task 7:** see what more months of data would do.
-* **Task 8 above → HW9 Task 8:** write a headline and lede that reflect the uncertainty.
+* **Task 3 above → Lab 9 Task 4:** calculate the standard error and margin of error in one `summarize()`.
+* **Task 4 above → Lab 9 Task 5:** build the interval and check a county official's claims against it.
+* **Task 6 above → Lab 9 Task 6:** chart the data with the interval.
+* **Task 7 above → Lab 9 Task 7:** see what more months of data would do.
+* **Task 8 above → Lab 9 Task 8:** write a headline and lede that reflect the uncertainty.

@@ -1,6 +1,10 @@
 ---
-title: "HW1: R Basics"
+title: "Lab 1: R Basics"
 ---
+
+This is the first lab of the semester. We'll work through the first part together in class, and you'll finish the rest on your own.
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
 
 ## Getting Started with R
 ## Task One: R Overview & Preliminaries

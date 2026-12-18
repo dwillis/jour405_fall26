@@ -1,6 +1,14 @@
-# JOUR405: Statistics for Journalists — Fall 2026
+# JOUR405: Statistics for Journalists — Spring 2027
 
 This is your personal repository for JOUR405 at the University of Maryland. You will use it to complete homework assignments, follow along with in-class activities, and build your final project. All of the work in this course uses **R** and **RStudio**. To get started, click the green "Use this template" button near the top right and choose "Create a new repository", then give it a relevant name like "jour405". Clone that repository to your computer using GitHub Desktop. Using your computer's Finder or File Explorer, double-click on the `jour405_fall26.Rproj` file to open RStudio.
+
+## How the Week Works
+
+We meet twice a week. See [SCHEDULE.md](SCHEDULE.md) for every week's activities, labs and homework.
+
+- **Tuesday** introduces a concept. We work through an activity together and talk about how the idea shows up in journalism.
+- **Thursday** is a lab. We briefly review Tuesday's concept and practice an R skill, then you apply the concept to new data. You start the lab in class and finish it by Monday at 11:59 p.m.
+- **Outside work** is due most weeks: a short homework assignment, a project milestone or your cookbook entry.
 
 ## Repository Structure
 
@@ -8,10 +16,14 @@ It will help you to keep your files organized in the folders they are already in
 
 ```
 jour405_fall26/
-├── activities/       <- In-class exercises we work through together
+├── activities/       <- Tuesday exercises we work through together
 ├── explainers/       <- Code walkthroughs for each activity
-├── homework/         <- Graded assignments you complete on your own
+├── labs/             <- Thursday labs, started in class and graded
+├── homework/         <- Outside work you complete on your own
+├── midterm/          <- Practice midterm
+├── extras/           <- Activities and homework not on this semester's schedule
 ├── project/          <- Your final project files
+├── SCHEDULE.md       <- What we do each week
 ├── cookbook.Rmd      <- Your personal reference guide, one entry a week
 └── jour405_fall26.Rproj  <- Open this file in RStudio to start working
 ```
@@ -24,9 +36,21 @@ These are R Markdown (`.Rmd`) files used during class. Each one walks through a 
 
 Code walkthroughs for each activity. These explain what the R code is doing in plain language — not the statistical concepts, but how the functions and arguments work. Each file matches an activity by name (e.g., `CarThefts_Explainer.Rmd` goes with `CarThefts.Rmd`). Use these when you are stuck on what a piece of code does or want to review before doing homework. If you remember what you want to do but not which explainer showed it, start with `Function_Index.md`, which lists every R function and links to the explainer sections that use it.
 
+### `labs/`
+
+Thursday's lab assignments, numbered by week. Each starts with a short review of Tuesday's concept and an R skill, then asks you to apply what you learned to data you haven't seen. Labs are graded.
+
 ### `homework/`
 
-Assignments that you will complete outside of class and push back to GitHub. Each file contains instructions, empty code blocks for your answers and questions to respond to. Homework builds on what we cover in activities and readings.
+Outside assignments, numbered by the week they're due. Homework builds on that week's activity and lab.
+
+### `midterm/`
+
+A practice midterm covering weeks 1 through 7. You can use your cookbook during the midterm.
+
+### `extras/`
+
+Activities and homework that aren't on this semester's schedule. Your instructor may assign one as a substitute or make-up.
 
 ### `cookbook.Rmd`
 
@@ -38,7 +62,7 @@ Your final project lives here. See `suggested_projects.md` for example project i
 
 ## Submitting Work
 
-When you finish a homework assignment:
+When you finish a lab or homework assignment:
 
 1. Save the `.Rmd` file.
 2. Switch to GitHub Desktop to add, commit and push the file(s) you changed.

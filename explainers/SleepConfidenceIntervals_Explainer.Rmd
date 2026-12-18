@@ -2,7 +2,7 @@
 title: "Sleep Confidence Intervals Activity: Code Explainer"
 ---
 
-This document walks through the key code patterns in the Sleep Confidence Intervals activity. The same patterns show up in HW9.
+This document walks through the key code patterns in the Sleep Confidence Intervals activity. The same patterns show up in Lab 9.
 
 ## Building the margin of error in one `summarize()`
 

@@ -1,5 +1,5 @@
 ---
-title: "HW15: Car Thefts and Population"
+title: "HW12: Car Thefts and Population"
 ---
 
 You've already calculated car theft rates for Maryland counties. Now your editor wants to know: does population actually predict how many cars get stolen in a county? It seems obvious that bigger counties would have more thefts, but how strong is that relationship really — and which counties break the pattern?

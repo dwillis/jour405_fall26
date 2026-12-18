@@ -58,7 +58,7 @@ Your personal reference guide. Each week, as part of your homework, you'll add o
 
 ### `project/`
 
-Your final project lives here. See `suggested_projects.md` for example project ideas and scoping advice. You will use the statistical methods from class, such as regression, t-tests, correlation, z-scores, etc., to investigate a question using public data.
+Your final project lives here. See `suggested_projects.md` for example project ideas and scoping advice. You will use the statistical methods from class, such as regression, t-tests, correlation, z-scores, etc., to investigate a question using public data. The final project is due **Tuesday, May 18**. See [SCHEDULE.md](SCHEDULE.md) for the pitch, check-in and draft deadlines along the way.
 
 ## Submitting Work
 

@@ -4,6 +4,8 @@ These project ideas are drawn from successful student work in previous semesters
 
 You are not limited to these ideas! Use them as inspiration for the scope, complexity and structure of your own project.
 
+The final project is due **Tuesday, May 18**. See [SCHEDULE.md](../SCHEDULE.md) for the pitch, data check-in, progress memo and draft deadlines along the way.
+
 ---
 
 ## Politics & Policy

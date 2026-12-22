@@ -4,7 +4,7 @@ Week,Dates,Theme,Tuesday: concept,Thursday: lab,Outside work
 3,"2/9, 2/11",Working with data in R,RVerbs,Lab 3: White House Salaries,HW3: Debugging
 4,"2/16, 2/18",Rates and percentiles,"CrimeRates, VBPercentiles",Lab 4: Maryland City Crime Rates,HW4: Percentiles
 5,"2/23, 2/25",Descriptive statistics and distributions,"Sleep patterns curve, CarThefts, when data isn't normal",Lab 5: Spotify Songs,Cookbook entry
-6,"3/2, 3/4",Z-scores and probability,"CarTheftZScores, Monty Hall, Wordle",Review with BaltCounty911Calls; Lab 6: Car Accidents,HW6: Probability
+6,"3/2, 3/4",Z-scores and probability,"CarTheftZScores, Monty Hall, CampusRobberies",Review with BaltCounty911Calls; Lab 6: Car Accidents,HW6: Probability
 7,"3/9, 3/11",Sampling and the central limit theorem,"Sampling, MandMs",Review with PollingSimulation; Lab 7: Polling Simulation,HW7: M&Ms
 —,3/14–3/21,Spring break,,,
 8,"3/23, 3/25",Midterm,Review with the practice midterm,Midterm exam,Final project pitch

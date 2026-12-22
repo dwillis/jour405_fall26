@@ -1,0 +1,185 @@
+---
+title: "Is One Robbery a Trend?"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## What does one crime tell us?
+
+In November 2026, Stories Beneath the Shell [reported](https://storiesbeneaththeshell.com/2026/11/19/umd-students-concerned-about-campus-college-park-safety-following-attempted-armed-robbery/) that some UMD students were uneasy after an attempted armed robbery in the 8100 block of 48th Avenue in College Park, just off campus. The story has details from police and the views of two students. Our job is to add something daily news stories often don't have time for: context.
+
+Your editor asks: **Is this area getting more dangerous, or is this the kind of thing that happens from time to time?**
+
+We'll use probability to help answer that. Two things to keep in mind:
+
+- Someone was hurt. Saying a crime is rare is not the same as saying it doesn't matter.
+- We're building on this story, not grading it. Do not try to identify the victim.
+
+Some things to know about the data:
+
+- It has robberies in Prince George's County police records from February 2017 through February 2026, so it ends **before** the November 2026 incident.
+- `miles` is the straight-line distance from the 8100 block of 48th Avenue. Police only publish approximate locations.
+- We don't know whether it includes cases handled by other departments, such as campus police, or how it treats *attempted* robberies.
+- It combines two county datasets, with the newer one starting in July 2023. The monthly counts show no obvious break at that point, but a switch like this is always worth checking.
+
+### Task 1: Make a guess, then load the data
+
+Read the story. Before you run any code, write down your guess: how many robberies happen within a mile of that block in a typical year?
+
+ANSWER HERE
+
+```{r}
+library(tidyverse)
+
+robberies <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/pg_robberies_2017_2026.csv")
+
+robberies
+```
+
+### Task 2: Count nearby robberies by year
+
+Replace the REPLACE_ME to keep only robberies within one mile.
+
+```{r}
+nearby <- robberies |>
+  filter(miles <= REPLACE_ME)
+
+nearby |>
+  count(year = year(date))
+```
+
+**Answer this question:** How does this compare with your guess? Which years were highest and lowest? Which two years can't be fairly compared with the others, and why?
+
+ANSWER HERE
+
+### Task 3: Count nearby robberies by month
+
+`count()` only shows months that had at least one robbery. Months with none are important here, so we use `complete()` to add them back with a zero.
+
+```{r}
+all_months <- seq(as.Date("2017-02-01"), as.Date("2026-02-01"), by = "month")
+
+monthly <- nearby |>
+  count(month = floor_date(date, "month")) |>
+  complete(month = all_months, fill = list(n = 0))
+
+monthly
+```
+
+Now calculate the average number of robberies per month and the share of months with at least one. Replace the REPLACE_ME values with the column that holds the number of robberies.
+
+```{r}
+monthly_stats <- monthly |>
+  summarize(
+    months = n(),
+    avg_per_month = mean(REPLACE_ME),
+    share_with_any = mean(REPLACE_ME >= 1),
+    share_with_two_or_more = mean(REPLACE_ME >= 2)
+  )
+
+monthly_stats
+```
+
+**Answer this question:** Based on these numbers, how surprising is it to have a robbery near campus in any given month? Put the probability in a sentence a reader would understand.
+
+ANSWER HERE
+
+### Task 4: What would chance look like?
+
+Suppose nothing ever changed: every month had the same underlying risk, and robberies happened at random. We'd still see some quiet months and some busy ones. `rpois()` simulates that. We give it the number of months and the average per month, and it makes up a random count for each one.
+
+Replace the REPLACE_ME with the average you calculated in Task 3. You can use `monthly_stats$avg_per_month`.
+
+```{r}
+set.seed(405)
+
+avg <- REPLACE_ME
+
+simulated <- tibble(
+  month = all_months,
+  n = rpois(109, avg)
+)
+
+both <- bind_rows(
+  "Actual" = monthly,
+  "Simulated" = simulated,
+  .id = "source"
+)
+
+ggplot(both, aes(x = month, y = n)) +
+  geom_col(fill = "steelblue") +
+  facet_wrap(~source, ncol = 1) +
+  labs(
+    title = "Robberies Within a Mile of 48th Avenue, by Month",
+    subtitle = "One of these charts is made up of random numbers",
+    x = NULL,
+    y = "Robberies",
+    caption = "Source: Prince George's County police data"
+  ) +
+  theme_minimal()
+```
+
+**Answer this question:** If the charts weren't labeled, could you tell which one was real? Find the busiest stretch in the simulated chart. What headline might someone write about it, even though nothing changed?
+
+ANSWER HERE
+
+### Task 5: How unusual was the busiest month?
+
+The busiest months in the real data had four robberies. That sounds alarming when the average is about one. But we're looking at 109 months, which gives an unusual month plenty of chances to turn up.
+
+Let's simulate the whole period 1,000 times and record the busiest month each time.
+
+```{r}
+set.seed(405)
+
+busiest <- replicate(1000, max(rpois(109, avg)))
+
+# Share of simulations where the busiest month had at least four robberies
+mean(busiest >= REPLACE_ME)
+```
+
+**Answer this question:** How often did chance alone produce a month with four or more robberies? What does that tell you about a police department or a news story that points to a single bad month?
+
+ANSWER HERE
+
+### Task 6: Change the frame
+
+The answer to "how many robberies happen near here?" depends on what "near" means. Try half a mile and two miles.
+
+```{r}
+robberies |>
+  filter(miles <= REPLACE_ME) |>
+  count(year = year(date))
+```
+
+Now look at the whole county.
+
+```{r}
+robberies |>
+  count(year = year(date))
+```
+
+**Answer this question:** What happened countywide from 2022 to 2023, and from 2024 to 2025? Do you see the same pattern near campus? Which numbers belong in a story about College Park, and what would you need to ask the police about the countywide numbers?
+
+ANSWER HERE
+
+### Task 7: Add context to the story
+
+One student in the story reasoned that at a university of about 40,000 people, "every once in a while, this thing might happen."
+
+**Question 1:** Is that a good statistical argument? Does your analysis support it?
+
+ANSWER HERE
+
+**Question 2:** Our real data looks a lot like random chance around a steady average. Does that *prove* the risk hasn't changed? What can't this data tell us?
+
+ANSWER HERE
+
+**Question 3:** Write one paragraph (3-4 sentences) that could be added to the original story. Include at least one number, say where it comes from and what period it covers, and note one limitation. Don't exaggerate the danger, and don't dismiss the concerns of students.
+
+ANSWER HERE
+
+
+When you are finished, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

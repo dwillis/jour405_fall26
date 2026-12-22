@@ -1,0 +1,87 @@
+---
+title: "Campus Robberies Activity: Code Explainer"
+---
+
+This document walks through the key code patterns in the Campus Robberies activity (is one robbery a trend?). Most core patterns are covered in other explainers — this focuses on what is distinct here.
+
+## Counting by year or month
+
+```
+nearby |>
+  count(year = year(date))
+
+nearby |>
+  count(month = floor_date(date, "month"))
+```
+
+You can create a column inside `count()`. `year(date)` pulls out the year. `floor_date(date, "month")` changes every date to the first day of its month, so all the June 2017 robberies become `2017-06-01` and are counted together.
+
+## Adding back months with zero using `complete()`
+
+```
+all_months <- seq(as.Date("2017-02-01"), as.Date("2026-02-01"), by = "month")
+
+monthly <- nearby |>
+  count(month = floor_date(date, "month")) |>
+  complete(month = all_months, fill = list(n = 0))
+```
+
+`count()` can only count rows that exist. A month with no robberies has no rows, so it disappears from the results. `seq()` makes a list of every month in the period, and `complete()` adds a row for any that are missing. `fill = list(n = 0)` puts a zero in the `n` column for those rows instead of `NA`.
+
+## Finding a share with `mean()`
+
+```
+share_with_any = mean(n >= 1)
+```
+
+`n >= 1` gives TRUE or FALSE for each month. R treats TRUE as 1 and FALSE as 0, so the average is the share that are TRUE. A result of 0.25 means 25 percent of months. That is also the probability of picking such a month at random.
+
+## Simulating random counts with `rpois()`
+
+```
+set.seed(405)
+rpois(109, avg)
+```
+
+`rpois()` makes up random counts of events that happen independently at a steady average rate. The first number is how many counts you want (here, one for each of 109 months) and the second is the average. The "pois" is short for Poisson, the name of this distribution. `set.seed()` makes the random numbers come out the same way each time you run the code.
+
+## Stacking two tables with `bind_rows()`
+
+```
+both <- bind_rows(
+  "Actual" = monthly,
+  "Simulated" = simulated,
+  .id = "source"
+)
+```
+
+`bind_rows()` puts one table on top of another. The names in quotes go into a new column, called `source`, so we know which table each row came from. `facet_wrap(~source, ncol = 1)` then draws a separate chart for each one, using the same scale.
+
+## Repeating a simulation with `replicate()`
+
+```
+busiest <- replicate(1000, max(rpois(109, avg)))
+```
+
+`replicate()` runs the same code many times and saves each result. Read it from the inside out: simulate 109 months, find the largest count with `max()`, and do that 1,000 times.
+
+## Common mistakes
+
+**Averaging without the zero months:**
+
+```
+# Wrong — leaves out months with no robberies, so the average is too high:
+nearby |>
+  count(month = floor_date(date, "month")) |>
+  summarize(avg = mean(n))
+
+# Correct — add the zero months first:
+nearby |>
+  count(month = floor_date(date, "month")) |>
+  complete(month = all_months, fill = list(n = 0)) |>
+  summarize(avg = mean(n))
+```
+
+**Treating "looks like chance" as proof that nothing changed:**
+
+If the real data looks like the simulation, it means the data is *consistent with* a steady rate. With counts this small, a real but modest change could be hard to see.

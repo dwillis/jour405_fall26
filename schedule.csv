@@ -1,0 +1,17 @@
+Week,Dates,Theme,Tuesday: concept,Thursday: lab,Outside work
+1,1/28 (Thu),Uncertainty and counting,—,"Class estimates; set up R, RStudio, Git and GitHub; Lab 1: R Basics",Finish Lab 1; read R4DS: Workflow basics
+2,"2/2, 2/4",Loading and exploring data,"ClassComp, UMD_Fees",Lab 2: Prince George's County Crime,Cookbook entry
+3,"2/9, 2/11",Working with data in R,RVerbs,Lab 3: White House Salaries,HW3: Debugging
+4,"2/16, 2/18",Rates and percentiles,"CrimeRates, VBPercentiles",Lab 4: Maryland City Crime Rates,HW4: Percentiles
+5,"2/23, 2/25",Descriptive statistics and distributions,"Sleep patterns curve, CarThefts, when data isn't normal",Lab 5: Spotify Songs,Cookbook entry
+6,"3/2, 3/4",Z-scores and probability,"CarTheftZScores, Monty Hall, Wordle",Review with BaltCounty911Calls; Lab 6: Car Accidents,HW6: Probability
+7,"3/9, 3/11",Sampling and the central limit theorem,"Sampling, MandMs",Review with PollingSimulation; Lab 7: Polling Simulation,HW7: M&Ms
+—,3/14–3/21,Spring break,,,
+8,"3/23, 3/25",Midterm,Review with the practice midterm,Midterm exam,Final project pitch
+9,"3/30, 4/1",Confidence intervals,"Midterm returned; SleepConfidenceIntervals, WMATALineChart",Lab 9: Car Theft Confidence Intervals,HW9: PG Crime
+10,"4/6, 4/8","Polls, margin of error and weighting","Margin of error, survey methods, Weighting",Lab 10: Polling and Margin of Error,HW10: Survey Weights
+11,"4/13, 4/15",Hypothesis testing and effect size,"HypothesisTesting, HousingPrices, EffectSize",Optional ANOVA demo; Lab 11: Significance Testing,"HW11: Police Response, or HW11: ANOVA if we did the demo"
+12,"4/20, 4/22",Correlation,"SoccerFouls, PG murders and heat, spurious correlations",Lab 12: WMATA Correlation,HW12: Car Thefts and Population; project data check-in
+13,"4/27, 4/29",Simple regression,"Predictions, MathScoresRegression",Lab 13: Math Scores,Project progress memo
+14,"5/4, 5/6",Multiple and logistic regression,"Judges and daughters, FootballWins",Lab 14: Multiple Regression,Project draft
+15,5/11 (Tue),AI and the big ideas,Discussion and project workshop,—,"Final project due Tuesday, May 18"

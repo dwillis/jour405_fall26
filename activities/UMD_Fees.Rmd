@@ -8,10 +8,17 @@ Follow along with the demo to learn how to calculate percentage change using R a
 ### Task 1: Load the tidyverse
 
 
+
+
+```{r}
+2 + 2
+```
+
+
+
 ```{r}
 library(tidyverse)
 ```
-
 
 
 
@@ -24,9 +31,11 @@ umd_fees <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/hea
 ### Task 3: Calculate the percentage change in each category between Fall 2026 and Fall 2021 using `mutate()`
 
 ```{r}
+
 umd_fees_pct <- umd_fees |> mutate(pct_change = (`Fall 2026`- `Fall 2021`)/`Fall 2021` * 100)
 ```
 
+Create a new dataframe called umd_fees_pct by taking an existing dataframe (umd_fees) and then adding a column called pct_change. The value of that column will be the percentage change between Fall 2026 and Fall 2021
 
 
 ### Task 4: Describe the results

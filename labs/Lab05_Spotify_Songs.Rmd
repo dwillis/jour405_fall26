@@ -1,6 +1,32 @@
 ---
-title: "HW6_Spotify_Songs"
+title: "Lab 5: Spotify Songs"
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **descriptive statistics and distributions**. Answer these briefly before starting the lab.
+
+**R1.** What does the standard deviation tell you that the mean does not?
+
+ANSWER HERE
+
+**R2.** Describe what a right-skewed histogram looks like, and give an example of data that is often skewed.
+
+ANSWER HERE
+
+**R3.** If two datasets have the same mean but different standard deviations, how would their histograms differ?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's car theft data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/car_thefts_jan24.csv and draw a histogram of `count`. Try two different values for `binwidth`. Which one tells the story better?
+
+```{r}
+
+```
+
+## Lab
 
 In this assignment, you will be working with a dataset of songs played on Spotify in 2020, and you'll be writing code to explore the range of danceability scores in the data, using standard deviation and histograms. You'll also write up your findings.
 

@@ -8,7 +8,7 @@ Follow along with the demo to learn how to calculate crime rates using R and the
 
 ```{r}
 library(tidyverse)
-install.packages("janitor")
+#install.packages("janitor")
 library(janitor)
 ```
 
@@ -18,6 +18,7 @@ library(janitor)
 
 ```{r}
 crimes <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/md_annual_crime.csv")
+
 ```
 
 
@@ -31,7 +32,7 @@ crimes <- crimes |> clean_names()
 ### Task 4: Calculate the total crime rate for each year (picking our unit!)
 
 ```{r}
-crimes |> mutate(total_rate = grand_total/population * 10000)
+crimes |> mutate(total_rate = grand_total/population * 10000) |> arrange(desc(total_rate))
 ```
 
 
@@ -39,6 +40,7 @@ crimes |> mutate(total_rate = grand_total/population * 10000)
 ### Task 5: Calculate the violent and property crime rates for each year (same unit)
 
 ```{r}
+
 crimes_with_rates <- crimes |> mutate(violent_rate = violent_crime_total/population * 10000, property_rate = property_crime_total/population * 10000)
 ```
 

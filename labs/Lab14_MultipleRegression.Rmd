@@ -1,7 +1,33 @@
 ---
-title: "Multiple Regression Analysis: Maryland Voter Turnout"
+title: "Lab 14: Multiple Regression and Maryland Voter Turnout"
 name: "YOUR NAME HERE"
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **multiple and logistic regression**. Answer these briefly before starting the lab.
+
+**R1.** How is multiple regression different from simple regression?
+
+ANSWER HERE
+
+**R2.** Why does adjusted R-squared exist?
+
+ANSWER HERE
+
+**R3.** When would you use logistic regression instead of linear regression?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's NFL data from https://raw.githubusercontent.com/dwillis/jour405_files/main/nfl_2019.csv and use `select()` to keep only the numeric columns with `where(is.numeric)`.
+
+```{r}
+
+```
+
+## Lab
 
 # Introduction
 
@@ -91,7 +117,7 @@ ANSWER HERE
 
 ```{r}
 # Build initial model with all predictors
-initial_model <- lm(turnout ~ population + income + pct_bachelors_higher + 
+initial_model <- lm(turnout ~ income + 
                    pct_unemployed + median_age + pct_white, data = md_turnout)
 summary(initial_model)
 

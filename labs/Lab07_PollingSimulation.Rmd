@@ -1,6 +1,32 @@
 ---
-title: "HW8b: Polling Simulation"
+title: "Lab 7: Polling Simulation"
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **sampling and the central limit theorem**. Answer these briefly before starting the lab.
+
+**R1.** What is the difference between a population and a sample?
+
+ANSWER HERE
+
+**R2.** What does the central limit theorem say about the means of many samples?
+
+ANSWER HERE
+
+**R3.** Why do bigger samples give more reliable estimates?
+
+ANSWER HERE
+
+**R skill.** Run the code below twice. Then add `set.seed(405)` as the first line and run it twice more. What changed, and why does `set.seed()` matter for reproducible work?
+
+```{r}
+sample(1:100, 5)
+```
+
+## Lab
 
 In class, you simulated polling estimates for the share of Americans who are religiously unaffiliated — a group that makes up about 36% of the population. In this assignment, you'll run the same simulation for a different group: White Evangelicals, who make up roughly 10% of the population.
 

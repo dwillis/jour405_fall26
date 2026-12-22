@@ -1,5 +1,5 @@
 ---
-title: "HW7b - Probability and the Normal Distribution"
+title: "HW6: Probability and the Normal Distribution"
 ---
 
 In this assignment, you'll build on your z-score skills to answer probability questions using the normal distribution. You'll return to the White House salaries data and use it to answer the kinds of "what are the chances?" questions that come up in journalism all the time. This sets the stage for sampling, which we'll cover next.
@@ -13,7 +13,7 @@ Load the tidyverse and the White House salaries data from https://raw.githubuser
 
 ### Task 2: Filter and summarize (2 points)
 
-You may remember from HW3 that some White House staffers have a salary of $0. Let's filter those out and focus on paid employees, saving the result to a new dataframe called `wh_paid`. You need to calculate the mean, median and standard deviation of the salary column using `wh_paid`:
+You may remember from Lab 3 that some White House staffers have a salary of $0. Let's filter those out and focus on paid employees, saving the result to a new dataframe called `wh_paid`. You need to calculate the mean, median and standard deviation of the salary column using `wh_paid`:
 
 ```{r}
 wh_paid <- wh_salaries |>
@@ -23,7 +23,7 @@ wh_paid <- wh_salaries |>
 
 ```
 
-Now create a histogram of the paid salaries with a vertical line for the mean and two more for ±1 standard deviation, similar to what you did in HW6 with Spotify data.
+Now create a histogram of the paid salaries with a vertical line for the mean and two more for ±1 standard deviation, similar to what you did in Lab 5 with Spotify data.
 
 ```{r}
 ```

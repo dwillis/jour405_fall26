@@ -1,10 +1,36 @@
 ---
-title: "HW7_CarAccidents"
+title: "Lab 6: Car Accidents and Z-Scores"
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **z-scores and probability**. Answer these briefly before starting the lab.
+
+**R1.** What does a z-score of -2 mean in plain English?
+
+ANSWER HERE
+
+**R2.** About what share of values fall within one standard deviation of the mean in a normal distribution?
+
+ANSWER HERE
+
+**R3.** In the Monty Hall problem, why does switching doors improve your odds?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's monthly car theft data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/car_thefts_month17_25.csv. Use `mutate()` to add a z-score column, `(x - mean(x)) / sd(x)`, for the monthly totals, then `filter()` for the months with z-scores above 2 or below -2.
+
+```{r}
+
+```
+
+## Lab
 
 # Analyzing Daily Accident Data with Z-Scores
 

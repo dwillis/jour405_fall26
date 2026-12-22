@@ -1,6 +1,32 @@
 ---
-title: "HW15: WMATA Bus vs. Rail Correlation"
+title: "Lab 12: WMATA Bus vs. Rail Correlation"
 ---
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **correlation**. Answer these briefly before starting the lab.
+
+**R1.** What does a correlation coefficient of -0.8 mean? What about 0.1?
+
+ANSWER HERE
+
+**R2.** Give an example of two things that are correlated where one does not cause the other.
+
+ANSWER HERE
+
+**R3.** Why should you always make a scatterplot instead of reporting only the correlation coefficient?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's murders and temperature data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/pg_murder_temps.csv and make a scatterplot of any two numeric columns with `geom_point()`. Then add `geom_smooth(method = "lm")`.
+
+```{r}
+
+```
+
+## Lab
 
 Your editor has a theory: when Metro rail ridership drops, bus ridership drops too — meaning bad days for the system are bad across the board. But is that actually true? Maybe riders substitute one mode for the other when there are problems. You're going to find out using the WMATA daily ridership data you've worked with before.
 

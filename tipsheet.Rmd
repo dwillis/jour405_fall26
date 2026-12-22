@@ -1,0 +1,98 @@
+# R & Tidyverse Tipsheet for Journalism Students
+
+## The Basics
+
+**R is case-sensitive.** This is the single most common source of errors. `County` and `county` are completely different things to R. If you get an error saying something doesn't exist, check your capitalization first.
+
+```r
+# This works:
+library(tidyverse)
+
+# This does NOT work:
+library(Tidyverse)
+```
+
+**Everything we work with lives in dataframes.** A dataframe is just a table — rows and columns, like a spreadsheet. When we load data, we store it in a dataframe by giving it a name using `<-`:
+
+```r
+pg_crime <- read_csv("https://example.com/data/pg_crime.csv")
+```
+
+Now `pg_crime` is a dataframe you can work with. Pick short, descriptive names with underscores — no spaces.
+
+## Loading Data
+
+We use `read_csv()` from the tidyverse to load CSV files, either from a URL or a file on your computer:
+
+```r
+# From a URL
+salaries <- read_csv("https://example.com/data/salaries.csv")
+
+# From a local file
+salaries <- read_csv("data/salaries.csv")
+```
+
+After loading, click the dataframe name in the Environment tab (top right in RStudio) to look at it like a spreadsheet.
+
+## The Pipe: |>
+
+The pipe operator `|>` means **"and then."** It takes the result of one step and passes it to the next. Think of it as a chain of instructions:
+
+```r
+# Without the pipe (hard to read):
+arrange(filter(salaries, salary > 50000), desc(salary))
+
+# With the pipe (much easier to read):
+salaries |>
+  filter(salary > 50000) |>
+  arrange(desc(salary))
+```
+
+Read that second version as: "Take salaries, **and then** keep only rows where salary is above 50,000, **and then** sort by salary from highest to lowest."
+
+## Key Tidyverse Verbs
+
+These are the functions you'll use most. They all work the same way: the first thing they receive (via the pipe) is a dataframe, and they return a dataframe.
+
+| Verb | What it does | Example |
+|------|-------------|---------|
+| `filter()` | Keeps rows that match a condition | `filter(state == "MD")` |
+| `select()` | Keeps only certain columns | `select(name, salary)` |
+| `mutate()` | Creates or changes a column | `mutate(rate = count / population * 10000)` |
+| `summarize()` | Collapses rows into a summary | `summarize(avg = mean(salary))` |
+| `group_by()` | Groups data before summarizing | `group_by(county)` |
+| `arrange()` | Sorts rows | `arrange(desc(salary))` |
+
+A common pattern combines several of these:
+
+```r
+md_crime |>
+  group_by(county) |>
+  summarize(total = sum(incidents)) |>
+  arrange(desc(total))
+```
+
+That reads: "Take the crime data, group it by county, add up the incidents for each county, and sort from most to least."
+
+## Tidy Data
+
+The tidyverse works best with **tidy data**, which follows three rules:
+
+1. Each **variable** is a column
+2. Each **observation** is a row
+3. Each **value** is a cell
+
+Most CSV files you'll encounter are already tidy. When they're not — for example, when months are spread across columns instead of being in a single column — you'll need to reshape the data, but that's a topic for later.
+
+## Common Mistakes and Fixes
+
+- **Forgot to load the tidyverse.** Always start with `library(tidyverse)`.
+- **Misspelled a column name.** R won't guess what you meant. Check the exact spelling.
+- **Used `=` instead of `==` in filter.** One `=` assigns a value; two `==` tests for equality.
+- **Column name has spaces.** Wrap it in backticks: `` `Column Name` ``
+
+## Further Reading
+
+- [R for Data Science (2e), Chapter 3: Data Transformation](https://r4ds.hadley.nz/data-transform) — the best walkthrough of the core verbs
+- [R for Data Science (2e), Chapter 7: Data Import](https://r4ds.hadley.nz/data-import) — loading data with `read_csv()`
+- [The R Workshop Book](https://www.r-workshop.org) — a gentler introduction to R basics

@@ -2,20 +2,15 @@
 title: "Hypothesis Testing Activity: Code Explainer"
 ---
 
-This document walks through the key code patterns in the Hypothesis Testing activity (community policing response times). Most core patterns are covered in other explainers — this focuses on what is distinct here.
+This document walks through the key code patterns in the Hypothesis Testing activity (Montgomery County police response times). Most core patterns are covered in other explainers — this focuses on what is distinct here.
 
-## Entering raw data as a vector
+## Loading the sample of calls
 
 ```
-response_times <- c(
-  7.8, 8.1, 7.5, 7.9, 8.3,
-  7.6, 7.4, 8.0, 7.7, 7.8,
-  8.2, 7.3, 7.9, 7.5, 8.1,
-  7.6, 7.8, 7.4, 7.7, 7.9
-)
+response_data <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/mcpd_response_times_2026_sample.csv")
 ```
 
-When your data is small enough (here, 20 values), you can type it directly into a `c()` call. The line breaks are just for readability — R treats it as one list. Store it in a named variable so you can reuse it.
+`read_csv()` can load a file straight from a URL, so there is nothing to download first. Each row is one police call, and `response_time` is in minutes.
 
 ## Calculating standard error
 
@@ -31,49 +26,49 @@ summary_stats <- response_data |>
 
 Inside `summarize()`, you can reference columns you just created in the same call. Here, `standard_error` uses `sample_sd` and `sample_size`, both of which are defined in the lines above it within the same `summarize()`. This works because R evaluates the lines in order. `sqrt()` is the square root function.
 
-## One-sided t-test for decrease
+## One-sided t-test for an increase
 
 ```
 t_test_result <- t.test(
   response_data$response_time,
-  mu = 8.2,
-  alternative = "less"
+  mu = 10.0,
+  alternative = "greater"
 )
 ```
 
-`alternative = "less"` tests whether the new values are significantly *lower* than the comparison value. This makes sense when you are testing whether something decreased (response times, crime rates, costs). The p-value will only be small if the data is consistently below `mu`.
+`alternative = "greater"` tests whether the average of the new values is significantly *higher* than the comparison value. This makes sense when you are testing whether something increased (response times, crime rates, costs). The p-value will only be small if the sample mean is far enough above `mu`, given the spread of the data and the sample size. To test for a decrease, use `alternative = "less"`.
 
 ## Combining text and numbers with `paste()` and `round()`
 
 ```
-annotate("text", x = baseline_mean + 0.05, y = 4,
-         label = paste("Baseline:", baseline_mean),
+annotate("text", x = 16, y = 150,
+         label = paste("2017 mean:", baseline_mean),
          color = "red", hjust = 0, fontface = "bold")
 ```
 
-`paste("Baseline:", baseline_mean)` produces a string like "Baseline: 8.2" by gluing the text and the number together with a space. `round()` can be added when you need to control decimal places: `paste("Mean:", round(value, 2))`.
+`paste("2017 mean:", baseline_mean)` produces a string like "2017 mean: 10" by gluing the text and the number together with a space. `round()` can be added when you need to control decimal places: `paste("Mean:", round(value, 2))`.
 
 ## Converting minutes to seconds
 
 ```
-`Difference in seconds` = round((baseline_mean - summary_stats$sample_mean) * 60, 0)
+`Difference in seconds` = round((summary_stats$sample_mean - baseline_mean) * 60, 0)
 ```
 
-Multiplying a number in minutes by 60 converts it to seconds. `round(..., 0)` rounds to a whole number. This kind of unit conversion helps make findings concrete for readers — "25 seconds" is more intuitive than "0.42 minutes."
+Multiplying a number in minutes by 60 converts it to seconds. `round(..., 0)` rounds to a whole number. This kind of unit conversion helps make findings concrete for readers — "70 seconds" is more intuitive than "1.16 minutes."
 
 ## Common mistakes
 
-**Using `alternative = "two.sided"` when you mean `"less"`:**
+**Using `alternative = "two.sided"` when you mean `"greater"`:**
 
 ```
 # Tests if response times are DIFFERENT (higher or lower):
-t.test(response_data$response_time, mu = 8.2, alternative = "two.sided")
+t.test(response_data$response_time, mu = 10.0, alternative = "two.sided")
 
-# Tests specifically if response times DECREASED:
-t.test(response_data$response_time, mu = 8.2, alternative = "less")
+# Tests specifically if response times INCREASED:
+t.test(response_data$response_time, mu = 10.0, alternative = "greater")
 ```
 
-A two-sided test splits the significance threshold between both tails, making it harder to find significance in one direction. If you have a directional hypothesis ("times went down"), use a one-sided test.
+A two-sided test splits the significance threshold between both tails, making it harder to find significance in one direction. If you have a directional hypothesis ("times went up"), use a one-sided test.
 
 **Referencing columns that do not exist yet:**
 

@@ -6,11 +6,20 @@ title: "Hypothesis Testing & Effect Size"
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ```
 
-## Did Community Policing Actually Improve Response Times?
+## Are Montgomery County Police Taking Longer to Respond?
 
-The city of Westbrook implemented a new community policing program in January. The police chief claims the program has improved emergency response times. Before the program, the average response time was **8.2 minutes** with a standard deviation of **1.5 minutes**. You've collected data from 20 randomly selected emergency calls after the program started.
+In December 2026, the local news site Moderately MOCO [reported](https://moderatelymoco.com/montgomery-county-police-response-times-2017-2026/) that Montgomery County police are taking longer to reach high-priority calls than they did in 2017. The story is based on the county's public [log of dispatched police incidents](https://data.montgomerycountymd.gov/Public-Safety/Police-Dispatched-Incidents/98cc-bc7d/about_data).
 
-Your editor wants to know two things: Is the improvement real? And is it big enough to matter?
+We'll check that using the same log. In 2017, the average response time for priority-1 calls was **10.0 minutes** with a standard deviation of **9.8 minutes**. You have a random sample of 1,000 priority-1 calls from 2026.
+
+Your editor wants to know two things: Is the slowdown real? And is it big enough to matter?
+
+Some things to know about the data:
+
+- **Response time** here runs from when the first unit was dispatched to when the first unit arrived. It does not include the time between the 911 call and the dispatch.
+- **Priority 1** is the second-highest of five levels. Priority 0 is the highest.
+- About one in six priority-1 calls has no arrival time recorded. Those calls aren't included, and neither are a few that took longer than four hours, which are probably errors.
+- The 2017 data starts on April 2, and the 2026 data ends on Dec. 17.
 
 ### Task 1: Load the tidyverse
 
@@ -18,7 +27,7 @@ Your editor wants to know two things: Is the improvement real? And is it big eno
 library(tidyverse)
 ```
 
-### Task 2: Set up the data and the hypotheses (2 points)
+### Task 2: Load the data and set up the hypotheses (2 points)
 
 Before we run any tests, we need to state our hypotheses. The null hypothesis is what we assume to be true until we have evidence otherwise — like "innocent until proven guilty." Fill in the REPLACE_ME values.
 
@@ -27,36 +36,27 @@ Before we run any tests, we need to state our hypotheses. The null hypothesis is
 **Alternative Hypothesis (H₁):** REPLACE_ME
 
 ```{r}
-# Response times (in minutes) after the community policing program
-response_times <- c(
-  7.8, 8.1, 7.5, 7.9, 8.3,
-  7.6, 7.4, 8.0, 7.7, 7.8,
-  8.2, 7.3, 7.9, 7.5, 8.1,
-  7.6, 7.8, 7.4, 7.7, 7.9
-)
+# Random sample of 1,000 priority-1 calls from 2026
+# response_time is in minutes
+response_data <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/mcpd_response_times_2026_sample.csv")
 
-# Known baseline (before the program)
-baseline_mean <- 8.2
-baseline_sd <- 1.5
-
-# Create a tibble
-response_data <- tibble(
-  call_number = 1:20,
-  response_time = response_times
-)
+# Known baseline: all priority-1 calls with an arrival time in 2017
+baseline_mean <- 10.0
+baseline_sd <- 9.8
 
 response_data
 ```
 
 ### Task 3: Calculate summary statistics (1 point)
 
-Let's see what the new response times look like. Replace the REPLACE_ME values.
+Let's see what the 2026 response times look like. Replace the REPLACE_ME values.
 
 ```{r}
 summary_stats <- response_data |>
   summarize(
     sample_size = n(),
     sample_mean = mean(REPLACE_ME),
+    sample_median = median(REPLACE_ME),
     sample_sd = sd(REPLACE_ME),
     standard_error = sample_sd / sqrt(sample_size)
   )
@@ -64,13 +64,13 @@ summary_stats <- response_data |>
 summary_stats
 ```
 
-**Answer this question:** The sample mean is lower than the baseline of 8.2 minutes. How much lower? Does that seem like a meaningful improvement to you, just based on the numbers? What would you want to know before deciding?
+**Answer this question:** The sample mean is higher than the baseline of 10.0 minutes. How much higher? Does that seem like a meaningful slowdown to you, just based on the numbers? The mean is also well above the median: what does that tell you about these response times?
 
 ANSWER HERE
 
 ### Task 4: Perform a one-sample t-test (2 points)
 
-Now we formally test the police chief's claim. Since we're testing whether response times *decreased*, we use a one-sided test (`alternative = "less"`). Replace the REPLACE_ME with the baseline mean we're comparing against.
+Now we formally test the claim. Since we're testing whether response times *increased*, we use a one-sided test (`alternative = "greater"`). Replace the REPLACE_ME values with our significance level and the baseline mean we're comparing against.
 
 ```{r}
 # Set our significance level
@@ -80,7 +80,7 @@ alpha <- REPLACE_ME
 t_test_result <- t.test(
   response_data$response_time,
   mu = REPLACE_ME,
-  alternative = "less"
+  alternative = "greater"
 )
 
 t_test_result
@@ -95,9 +95,9 @@ Let's pull out the key numbers. Look at the p-value: is it less than our alpha o
 p_value <- t_test_result$p.value
 
 results <- tibble(
-  `Baseline mean` = paste(baseline_mean, "minutes"),
-  `New mean` = paste(round(summary_stats$sample_mean, 2), "minutes"),
-  `Difference` = paste(round(baseline_mean - summary_stats$sample_mean, 2), "minutes"),
+  `2017 mean` = paste(baseline_mean, "minutes"),
+  `2026 sample mean` = paste(round(summary_stats$sample_mean, 2), "minutes"),
+  `Difference` = paste(round(summary_stats$sample_mean - baseline_mean, 2), "minutes"),
   `p-value` = round(p_value, 6),
   `Significant?` = if_else(p_value < alpha, "Yes - reject null hypothesis", "No - fail to reject")
 )
@@ -105,42 +105,46 @@ results <- tibble(
 results
 ```
 
-**Answer this question:** Based on the p-value, can we reject the null hypothesis? What does this tell the police chief — and what does it NOT tell him?
+**Answer this question:** Based on the p-value, can we reject the null hypothesis? What does this tell your editor about response times — and what does it NOT tell them?
 
 ANSWER HERE
 
 ### Task 6: Visualize the results
 
+Each bar covers two minutes. The chart stops at 60 minutes to make it easier to read, but the handful of longer calls are still part of the averages.
+
 ```{r}
 ggplot(response_data, aes(x = response_time)) +
-  geom_histogram(binwidth = 0.2, fill = "steelblue", color = "white", alpha = 0.7) +
-  geom_vline(xintercept = baseline_mean, color = "red", linetype = "dashed", size = 1.2) +
-  geom_vline(xintercept = summary_stats$sample_mean, color = "darkgreen", size = 1.2) +
-  annotate("text", x = baseline_mean + 0.05, y = 4,
-           label = paste("Baseline:", baseline_mean),
+  geom_histogram(binwidth = 2, boundary = 0, fill = "steelblue", color = "white", alpha = 0.7) +
+  geom_vline(xintercept = baseline_mean, color = "red", linetype = "dashed", linewidth = 1.2) +
+  geom_vline(xintercept = summary_stats$sample_mean, color = "darkgreen", linewidth = 1.2) +
+  annotate("text", x = 16, y = 150,
+           label = paste("2017 mean:", baseline_mean),
            color = "red", hjust = 0, fontface = "bold") +
-  annotate("text", x = summary_stats$sample_mean - 0.05, y = 3.5,
-           label = paste("New Mean:", round(summary_stats$sample_mean, 2)),
-           color = "darkgreen", hjust = 1, fontface = "bold") +
+  annotate("text", x = 16, y = 135,
+           label = paste("2026 sample mean:", round(summary_stats$sample_mean, 2)),
+           color = "darkgreen", hjust = 0, fontface = "bold") +
+  coord_cartesian(xlim = c(0, 60)) +
   labs(
-    title = "Emergency Response Times: Before vs. After Community Policing",
-    subtitle = paste0("p-value = ", round(p_value, 6)),
-    x = "Response Time (minutes)",
-    y = "Number of Calls"
+    title = "Montgomery County Police Response Times, Priority-1 Calls",
+    subtitle = paste0("Random sample of 1,000 calls from 2026; p-value = ", round(p_value, 6)),
+    x = "Minutes from dispatch to arrival",
+    y = "Number of Calls",
+    caption = "Source: Montgomery County Police Dispatched Incidents"
   ) +
   theme_minimal()
 ```
 
 ### Task 7: Calculate the effect size (3 points)
 
-The t-test told us the improvement is statistically significant — it's real, not due to chance. But is it *meaningful*? That's what effect size measures. We'll calculate **Cohen's d**, which tells us how large the difference is in standard deviation units.
+The t-test told us whether the slowdown is statistically significant — whether it's unlikely to be due to chance. But is it *meaningful*? That's what effect size helps us measure. We'll calculate **Cohen's d**, which tells us how large the difference is in standard deviation units.
 
-The formula is: d = (baseline mean - sample mean) / baseline standard deviation
+The formula is: d = (sample mean - baseline mean) / baseline standard deviation
 
 Replace the REPLACE_ME values.
 
 ```{r}
-effect_size <- (REPLACE_ME - summary_stats$sample_mean) / REPLACE_ME
+effect_size <- (summary_stats$sample_mean - REPLACE_ME) / REPLACE_ME
 
 effect_size_interpretation <- case_when(
   abs(effect_size) < 0.2 ~ "Negligible",
@@ -152,12 +156,12 @@ effect_size_interpretation <- case_when(
 tibble(
   `Cohen's d` = round(effect_size, 3),
   `Interpretation` = effect_size_interpretation,
-  `Difference in minutes` = round(baseline_mean - summary_stats$sample_mean, 2),
-  `Difference in seconds` = round((baseline_mean - summary_stats$sample_mean) * 60, 0)
+  `Difference in minutes` = round(summary_stats$sample_mean - baseline_mean, 2),
+  `Difference in seconds` = round((summary_stats$sample_mean - baseline_mean) * 60, 0)
 )
 ```
 
-**Answer this question:** The result is statistically significant, but the effect size is small. In practical terms, the improvement is about 25 seconds per call. The police chief is claiming success. Would you write a story saying the program works? How would you frame the findings honestly — acknowledging both that the improvement is real AND that it's small?
+**Answer this question:** Compare the p-value and the effect size. How can a result be statistically significant and have an effect size this low? (Hint: look at the sample size and the standard deviation.) Would you write a story saying police response has gotten slower? How would you frame the findings honestly?
 
 ANSWER HERE
 
@@ -168,17 +172,17 @@ The videos you watched describe two questions you need to ask about any statisti
 1. **Is it statistically significant?** (Is the result unlikely to be due to chance?)
 2. **Is it meaningfully significant?** (Is the effect large enough to matter?)
 
-Apply this framework to the community policing data:
+Apply this framework to the police response data:
 
 **Question 1:** Write 1-2 sentences answering whether the result is statistically significant and how you know.
 
 ANSWER HERE
 
-**Question 2:** Write 1-2 sentences answering whether the result is meaningfully significant. Consider: the program cost the city $2 million to implement. Is a 25-second improvement in response times worth that investment? What context would you need to answer that question?
+**Question 2:** Write 2-3 sentences answering whether the result is meaningfully significant. Consider: Cohen's d is a rule of thumb, not a verdict. Could an extra minute or so matter to someone waiting for police, even if the effect size is low? What context would you need to answer that question?
 
 ANSWER HERE
 
-**Question 3:** Write a headline and a 2-3 sentence lede for a story about these findings. Your text should accurately reflect both the statistical significance and the effect size — don't let the police chief's framing drive the story if the data tells a more nuanced one.
+**Question 3:** The number of filled sworn officer positions in the department fell from 1,280 in 2017 to 1,085 in September 2025, according to the Moderately MOCO story. Write a headline and a 2-3 sentence lede about your findings. Your text should accurately reflect both the statistical significance and the effect size. If you mention staffing, be careful: does anything in this test show *why* response times changed?
 
 ANSWER HERE
 

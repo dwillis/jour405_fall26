@@ -129,7 +129,7 @@ tibble(
 )
 ```
 
-**Answer this question:** How would you describe this effect size? Compare it to the effect sizes we calculated in class (the response times activity had a small effect, the housing prices activity had a medium effect). What does a large effect size mean for the story you'd write about car thefts?
+**Answer this question:** How would you describe this effect size? Compare it to the effect sizes we calculated in class (the police response times activity had a negligible effect, the housing prices activity had a medium effect). What does a large effect size mean for the story you'd write about car thefts?
 
 PUT ANSWERS HERE
 
@@ -141,7 +141,7 @@ You now have three pieces of evidence: the confidence intervals from last week, 
 
 PUT ANSWERS HERE
 
-2. Write a headline and a 2-3 sentence lede for a story about car thefts in Prince George's County. Unlike the response times story from class (where the effect was small and the headline needed to be cautious), this is a case where the data strongly supports a clear conclusion. Your writing should reflect that — but still note the limitations (correlation vs. causation, what else might explain the decline).
+2. Write a headline and a 2-3 sentence lede for a story about car thefts in Prince George's County. Unlike the response times story from class (where the effect was negligible and the headline needed to be cautious), this is a case where the data strongly supports a clear conclusion. Your writing should reflect that — but still note the limitations (correlation vs. causation, what else might explain the decline).
 
 PUT ANSWERS HERE
 

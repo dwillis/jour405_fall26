@@ -15,10 +15,12 @@ matches <- matches |> mutate(goal_diff = team_score - opponent_score)
 ## Calculating correlation with `cor()` inside `summarize()`
 
 ```
-matches |> summarize(correlation = cor(fouls, goal_diff, method = "pearson"))
+matches |> summarize(correlation = cor(fouls, goal_diff, method = "pearson", use = "complete.obs"))
 ```
 
 `cor()` calculates the correlation coefficient between two columns. `method = "pearson"` specifies the Pearson method, which measures linear correlation. The result is a single number between -1 and 1. Values near 0 mean little or no linear relationship; values near 1 or -1 mean a strong positive or negative relationship. Wrapping it in `summarize()` returns a clean one-row table.
+
+`use = "complete.obs"` tells `cor()` to skip any row that's missing a value in either column. A few matches in this data have no foul count. Without this, a single missing value makes the whole answer `NA`.
 
 ## Scatterplot with trend line
 
@@ -46,7 +48,7 @@ When you put `aes()` in `ggplot()`, all layers inherit it. When you put it in a 
 
 ```
 # cor() inside summarize() — gives you just the number:
-matches |> summarize(correlation = cor(fouls, goal_diff))
+matches |> summarize(correlation = cor(fouls, goal_diff, use = "complete.obs"))
 
 # cor.test() — gives you the number, p-value, and confidence interval,
 # but does NOT work inside summarize():
@@ -75,5 +77,5 @@ matches |> summarize(correlation = cor(fouls, goal_diff))
 
 # Fix — create it first with mutate():
 matches <- matches |> mutate(goal_diff = team_score - opponent_score)
-matches |> summarize(correlation = cor(fouls, goal_diff))
+matches |> summarize(correlation = cor(fouls, goal_diff, use = "complete.obs"))
 ```

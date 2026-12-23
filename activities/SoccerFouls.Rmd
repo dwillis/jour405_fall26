@@ -2,7 +2,7 @@
 title: "SoccerFouls"
 ---
 
-Do fouls matter in women's college soccer? In this assignment, you'll be working with a dataset that contains information about soccer matches from this season. You'll load the data, perform some basic statistical analysis, and create a visualization to explore the relationship between fouls and the goal differential (and thus the outcome). Follow the steps below to complete the assignment.
+Do fouls matter in women's college soccer? In this assignment, you'll be working with a dataset that contains information about soccer matches from the 2025 season. You'll load the data, perform some basic statistical analysis, and create a visualization to explore the relationship between fouls and the goal differential (and thus the outcome). Follow the steps below to complete the assignment.
 
 ### Task 1: Load the tidyverse
 
@@ -11,7 +11,7 @@ library(tidyverse)
 ```
 
 
-### Task 2: Load the soccer dataset from https://raw.githubusercontent.com/dwillis/NCAAWomensSoccerData/refs/heads/main/data/ncaa_womens_soccer_matchstats_2026.csv
+### Task 2: Load the soccer dataset from https://raw.githubusercontent.com/dwillis/NCAAWomensSoccerData/refs/heads/main/data/ncaa_womens_soccer_matchstats_2025.csv
 
 ```{r}
 matches25 <- read_csv("https://raw.githubusercontent.com/dwillis/NCAAWomensSoccerData/refs/heads/main/data/ncaa_womens_soccer_matchstats_2025.csv")
@@ -28,8 +28,10 @@ matches25 <- matches25 |> mutate(goal_diff = team_score - opponent_score)
 
 ### Task 4: Use `summarize()` and the `cor()` function to calculate the correlation between fouls and goal differential, using the pearson method.
 
+A few matches have no foul count, so add `use="complete.obs"` to skip them. Without it, the answer will be `NA`.
+
 ```{r}
-matches25 |> summarize(correlation = cor(fouls, goal_diff, method="pearson"))
+matches25 |> summarize(correlation = cor(fouls, goal_diff, method="pearson", use="complete.obs"))
 ```
 
 

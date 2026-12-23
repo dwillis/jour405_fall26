@@ -22,7 +22,7 @@ Load the tidyverse, then load the data from https://raw.githubusercontent.com/dw
 
 ```
 
-Each row has a count of red M&Ms, a count of black M&Ms and the total. We'll use `total`, and treat these 100 rows as our whole population.
+Each row is one sample drawn from a bowl of M&Ms, like the ones you drew in class. It has the number of red candies, the number of black candies and the total. We'll use `total`, which is how many candies were in the sample, and treat these 100 rows as our whole population.
 
 ### Task 2: Look at the population
 

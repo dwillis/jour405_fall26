@@ -1,0 +1,145 @@
+---
+title: "M&Ms Activity: Code Explainer"
+---
+
+In this activity, you work in a group of two or three to draw samples by hand from a bowl that starts with 1,000 red and 1,000 black M&Ms. For each sample, you count the candies and record the number of each color and the proportion that are red in a shared Google Sheet. The candies don't go back in the bowl, so you can eat them once they're counted.
+
+The sampling happens without R. This document shows how to work with the results in R, and how to recreate the bowl so you can draw samples without counting candy.
+
+## Loading the results
+
+```
+library(tidyverse)
+
+mandms <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/mandms.csv")
+```
+
+This file has 100 rows, with one sample per row and three columns: `red`, `black` and `total`. To use your own class's results instead, open the Google Sheet and choose File > Download > Comma Separated Values. Put the file in the same folder as your notebook, then give `read_csv()` the file name in quotes.
+
+## Calculating the proportion of red
+
+```
+mandms <- mandms |>
+  mutate(proportion_red = red / total)
+```
+
+`mutate()` adds a new column, and R does the division separately for every row. A sample with 62 red candies out of 102 gets 62 / 102, or about 0.608. This is the same calculation you did for the Google Sheet.
+
+A proportion runs from 0 to 1. Multiply it by 100 to get a percentage.
+
+## Comparing the samples with the bowl
+
+```
+mandms |>
+  summarize(
+    samples = n(),
+    average_proportion = mean(proportion_red),
+    lowest = min(proportion_red),
+    highest = max(proportion_red)
+  )
+```
+
+`summarize()` boils all the rows down to one. `n()` counts the rows, `mean()` averages the proportions, and `min()` and `max()` find the two extremes.
+
+We know what the bowl starts with: 1,000 red out of 2,000, a proportion of 0.5. In this file, single samples run from about 0.39 to 0.61, but their average is about 0.498.
+
+## Charting the proportions
+
+```
+ggplot(mandms, aes(x = proportion_red)) +
+  geom_histogram(binwidth = 0.02, fill = "steelblue", color = "white") +
+  geom_vline(xintercept = 0.5, color = "red", linetype = "dashed", linewidth = 1) +
+  labs(
+    title = "Proportion of Red M&Ms in Each Sample",
+    x = "Proportion red",
+    y = "Number of samples"
+  )
+```
+
+`geom_histogram()` groups the samples into bars. `binwidth = 0.02` makes each bar two percentage points wide. `geom_vline()` draws a vertical line, and `xintercept = 0.5` puts it at the proportion the bowl started with.
+
+## Recreating the bowl with `rep()`
+
+```
+bowl <- rep(c("red", "black"), each = 1000)
+```
+
+`rep()` repeats values. `each = 1000` repeats "red" 1,000 times, then "black" 1,000 times, so `bowl` holds 2,000 values, one for each candy.
+
+## Drawing a sample with `sample()`
+
+```
+my_sample <- sample(bowl, 100)
+
+mean(my_sample == "red")
+```
+
+`sample(bowl, 100)` picks 100 candies at random. It won't pick the same candy twice, just like a handful from the real bowl.
+
+`my_sample == "red"` checks each candy and gives TRUE or FALSE. `mean()` treats TRUE as 1 and FALSE as 0, so the result is the proportion that are red.
+
+## Drawing samples without putting candies back
+
+```
+shuffled <- sample(bowl)
+
+first_sample <- shuffled[1:100]
+second_sample <- shuffled[101:200]
+
+mean(first_sample == "red")
+mean(second_sample == "red")
+```
+
+With no number after it, `sample(bowl)` shuffles all 2,000 candies. The square brackets pick values by position, so `shuffled[1:100]` is the first 100 candies and `shuffled[101:200]` is the next 100. No candy can be in both, just like in class, where the ones you've counted are gone.
+
+## Drawing many samples with `replicate()`
+
+```
+set.seed(405)
+
+many_samples <- tibble(
+  proportion_red = replicate(1000, mean(sample(bowl, 100) == "red"))
+)
+```
+
+`replicate(1000, ...)` runs the code after the comma 1,000 times and collects the results. Read that code from the inside out: draw 100 candies, check which ones are red, find the proportion. This is one way the code differs from class: every sample here starts with a full bowl. That lets us draw 1,000 samples, when a real bowl would run out after 20 samples of 100.
+
+`tibble()` puts the results in a data frame, so you can use the same histogram code by changing `mandms` to `many_samples`.
+
+`set.seed(405)` makes the random draws repeatable. Any number works, but the same number always gives the same samples.
+
+## Common mistakes
+
+**Comparing counts instead of proportions:**
+
+```
+# Misleading: a bigger sample has more red candies just because it's bigger
+mandms |> arrange(desc(red))
+
+# Better: proportions can be compared across samples of different sizes
+mandms |> arrange(desc(proportion_red))
+```
+
+**Dividing by the wrong number:**
+
+```
+# Wrong: this is the ratio of red to black
+red / black
+
+# Correct: this is red as a share of the whole sample
+red / total
+```
+
+**Giving `read_csv()` the Google Sheet's web address:**
+
+The address in your browser leads to a web page, not a data file, so `read_csv()` can't make sense of it. Download the sheet as a CSV first.
+
+**Using `=` instead of `==` to check for a color:**
+
+```
+# Wrong: a single = doesn't compare anything
+mean(my_sample = "red")
+
+# Correct: == asks "is this equal to red?"
+mean(my_sample == "red")
+```

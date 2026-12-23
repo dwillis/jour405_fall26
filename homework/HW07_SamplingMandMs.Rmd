@@ -1,0 +1,178 @@
+---
+title: "HW7: M&Ms and the Central Limit Theorem"
+name: REPLACE WITH YOUR NAME
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+options(pillar.sigfig = 4)  # show enough digits to compare numbers
+```
+
+In class you took a sample and compared it with the population. Sometimes it was close, and sometimes it wasn't. This assignment is about the pattern behind that: what happens when you take *many* samples and look at all of their averages?
+
+The answer is called the **central limit theorem**, and it's the reason a poll of 1,000 people can tell us something about a whole country. You'll see it for yourself with M&Ms.
+
+Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
+
+### Task 1: Load the tidyverse and the data
+
+Load the tidyverse, then load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/mandms.csv into a dataframe called `mandms`.
+
+```{r}
+
+```
+
+Each row has a count of red M&Ms, a count of black M&Ms and the total. We'll use `total`, and treat these 100 rows as our whole population.
+
+### Task 2: Look at the population
+
+Replace the REPLACE_ME values to calculate the mean and standard deviation of `total`.
+
+```{r}
+population_mean <- mean(mandms$REPLACE_ME)
+population_sd <- sd(mandms$REPLACE_ME)
+
+population_mean
+population_sd
+```
+
+Now look at its shape.
+
+```{r}
+ggplot(mandms, aes(x = total)) +
+  geom_histogram(binwidth = 10, boundary = 100, fill = "gray60", color = "white") +
+  geom_vline(xintercept = population_mean, color = "red", linetype = "dashed", linewidth = 1) +
+  labs(
+    title = "The Population: Total M&Ms",
+    subtitle = "Red line: the population mean",
+    x = "Total M&Ms",
+    y = "Number of rows"
+  ) +
+  theme_minimal()
+```
+
+**Answer this question:** Does this look like a normal distribution? Describe its shape. Remember it, because you'll compare it with another chart soon.
+
+ANSWER HERE
+
+### Task 3: Take one small sample
+
+Pick your own four-digit number for `set.seed()`, then sample five rows.
+
+```{r}
+set.seed(REPLACE_ME)
+
+mandms |>
+  slice_sample(n = REPLACE_ME) |>
+  summarize(sample_mean = mean(total))
+```
+
+**Answer this question:** How far is your sample's average from the population mean? Suppose this sample was all you had. Would you know whether it was a good one?
+
+ANSWER HERE
+
+### Task 4: Take 1,000 small samples
+
+Let's do that 1,000 times and save the average from each one. `replicate()` repeats a piece of code, as it did in the CampusRobberies and polling activities. `replace = TRUE` puts each row back after it's drawn, so every draw is made from the full population. You don't need to change this code.
+
+```{r}
+set.seed(405)
+
+averages_5 <- tibble(
+  sample_size = "Samples of 5",
+  average = replicate(1000, mean(sample(mandms$total, 5, replace = TRUE)))
+)
+
+averages_5
+```
+
+Each row is now the *average of a whole sample*, not a count of M&Ms. Here's what 1,000 of them look like.
+
+```{r}
+ggplot(averages_5, aes(x = average)) +
+  geom_histogram(binwidth = 4, fill = "steelblue", color = "white") +
+  geom_vline(xintercept = population_mean, color = "red", linetype = "dashed", linewidth = 1) +
+  labs(
+    title = "Averages from 1,000 Samples of 5",
+    subtitle = "Red line: the population mean",
+    x = "Sample average",
+    y = "Number of samples"
+  ) +
+  theme_minimal()
+```
+
+**Answer this question:** Compare this shape with the one from Task 2. What changed? Where are most of the averages, compared with the population mean?
+
+ANSWER HERE
+
+### Task 5: Take bigger samples
+
+Now copy the first block of code from Task 4 and change it to take 1,000 samples of **30**. Save the result as `averages_30`, and change the label to `"Samples of 30"`.
+
+```{r}
+
+```
+
+This chart puts the two side by side.
+
+```{r}
+bind_rows(averages_5, averages_30) |>
+  mutate(sample_size = factor(sample_size, levels = c("Samples of 5", "Samples of 30"))) |>
+  ggplot(aes(x = average)) +
+  geom_histogram(binwidth = 2, fill = "steelblue", color = "white") +
+  geom_vline(xintercept = population_mean, color = "red", linetype = "dashed", linewidth = 1) +
+  facet_wrap(~sample_size, ncol = 1) +
+  labs(
+    title = "Bigger Samples, Better Averages",
+    subtitle = "Averages from 1,000 samples of each size. Red line: the population mean",
+    x = "Sample average",
+    y = "Number of samples"
+  ) +
+  theme_minimal()
+```
+
+**Answer this question:** What stayed the same when the samples got bigger, and what changed?
+
+ANSWER HERE
+
+### Task 6: Predict the spread
+
+The standard deviation of all those averages has a name: the **standard error**. It tells you how far off a sample's average usually is. You don't need 1,000 samples to find it, because there's a formula: the population's standard deviation divided by the square root of the sample size.
+
+Replace the REPLACE_ME values with the two sample sizes and see how close the formula comes.
+
+```{r}
+tibble(
+  sample_size = c(5, 30),
+  from_our_samples = c(sd(averages_5$average), sd(averages_30$average)),
+  from_the_formula = c(population_sd / sqrt(REPLACE_ME), population_sd / sqrt(REPLACE_ME))
+)
+```
+
+**Question 1:** How close are the two columns? A reporter usually gets only one sample. Why is it useful to have a formula instead of having to take 1,000?
+
+ANSWER HERE
+
+**Question 2:** Samples of 30 are six times bigger than samples of 5. Is the standard error six times smaller? Use the formula to find how big a sample you'd need to cut the standard error for samples of 30 in half.
+
+```{r}
+
+```
+
+ANSWER HERE
+
+### Task 7: Put it in your own words
+
+**Question 1:** The population didn't look like a bell curve, but the averages did. Explain the central limit theorem to a friend who has never taken statistics. Use your M&Ms results as the example, and keep it to three or four sentences.
+
+ANSWER HERE
+
+**Question 2:** A consumer reporter buys five bags of a snack, finds that they weigh less than the label says on average, and wants to write "Company Shorts Its Customers." Based on what you've seen, what would you tell the reporter?
+
+ANSWER HERE
+
+**Question 3:** The reporter goes back and weighs 30 bags, all bought from the same store on the same day. Does the bigger sample fix everything? Explain.
+
+ANSWER HERE
+
+When you are finished, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

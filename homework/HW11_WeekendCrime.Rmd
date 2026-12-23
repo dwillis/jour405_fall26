@@ -1,0 +1,161 @@
+---
+title: "HW11: Is Crime Worse on Weekends?"
+name: REPLACE WITH YOUR NAME
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+options(pillar.sigfig = 4)  # show enough digits to compare numbers
+```
+
+In HW9 you used confidence intervals to look at crime by day of the week in Prince George's County. Domestic violence looked higher on Sundays, and stolen vehicles showed no clear pattern.
+
+Your editor has a follow-up: **Is crime worse on weekends?** This time you have better tools. A t-test tells you whether a difference is likely to be more than chance, and Cohen's d tells you how big it is. You need both, because a real difference can be too small to matter.
+
+Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
+
+### Task 1: Load the tidyverse and the data
+
+Load the tidyverse, then load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/pg_daily_crime_2026.csv into a dataframe called `daily_crime`. It's the same file you used in HW9: daily counts from police reports for March through November 2026.
+
+```{r}
+
+```
+
+Now label each day as a weekday or part of the weekend. We'll count Saturday and Sunday as the weekend.
+
+```{r}
+daily_crime <- daily_crime |>
+  mutate(day_type = if_else(wday(date, label = TRUE) %in% c("Sat", "Sun"), "Weekend", "Weekday"))
+
+daily_crime |>
+  filter(offense == "Domestic Violence") |>
+  count(day_type)
+```
+
+### Task 2: State your hypotheses
+
+Start with domestic violence.
+
+**Null hypothesis:** ANSWER HERE
+
+**Alternative hypothesis:** ANSWER HERE
+
+**Answer this question:** We'll use a significance level of 0.05. What does that number mean, in plain English?
+
+ANSWER HERE
+
+### Task 3: Compare the averages
+
+Replace the REPLACE_ME values to calculate the average and standard deviation of `final_count` for each type of day.
+
+```{r}
+domestic <- daily_crime |>
+  filter(offense == "Domestic Violence")
+
+domestic |>
+  group_by(REPLACE_ME) |>
+  summarize(
+    days = n(),
+    average = mean(REPLACE_ME),
+    sd = sd(REPLACE_ME)
+  )
+```
+
+**Answer this question:** How many more cases a day are there on weekends? What is that as a percentage increase over weekdays?
+
+ANSWER HERE
+
+### Task 4: Run the t-test
+
+In class, we compared one group with a known number. Here we're comparing two groups, so we use a two-sample t-test. The formula `final_count ~ day_type` means "compare `final_count` across the two types of day." Replace the REPLACE_ME with the name of the dataframe from Task 3.
+
+```{r}
+t.test(final_count ~ day_type, data = REPLACE_ME)
+```
+
+R subtracts the second group from the first, so weekday minus weekend. A negative confidence interval means weekends are higher.
+
+**Question 1:** What is the p-value? (If it ends in something like `e-06`, move the decimal point six places to the left.) Do you reject the null hypothesis?
+
+ANSWER HERE
+
+**Question 2:** What is the 95% confidence interval for the difference? Put it in a sentence a reader would understand. Does it include zero, and why does that matter?
+
+ANSWER HERE
+
+### Task 5: Calculate the effect size
+
+This is the same Cohen's d function we used in class. You don't need to change it.
+
+```{r}
+calculate_cohens_d <- function(group1, group2) {
+  pooled_sd <- sqrt((sd(group1)^2 + sd(group2)^2) / 2)
+  (mean(group1) - mean(group2)) / pooled_sd
+}
+```
+
+Replace the REPLACE_ME values with `"Weekend"` and `"Weekday"`, in that order.
+
+```{r}
+calculate_cohens_d(
+  domestic$final_count[domestic$day_type == REPLACE_ME],
+  domestic$final_count[domestic$day_type == REPLACE_ME]
+)
+```
+
+**Answer this question:** Is this effect negligible, small, medium or large? (Under 0.2 is negligible, 0.2 to 0.5 is small, 0.5 to 0.8 is medium and 0.8 or more is large.) Does that label capture what this difference means for the people involved, or for the agencies that respond?
+
+ANSWER HERE
+
+### Task 6: Stolen vehicles
+
+Now do the same for `"Stolen Vehicle"`: create a dataframe called `stolen`, run the t-test and calculate Cohen's d. Copy your code from above and change what you need to.
+
+```{r}
+
+```
+
+**Answer this question:** What are the p-value and the effect size? What would you tell your editor about weekends and vehicle theft?
+
+ANSWER HERE
+
+### Task 7: A close call
+
+Do it one more time for `"Assault"`. (The police reports count these separately from domestic violence.)
+
+```{r}
+
+```
+
+**Question 1:** Is this result statistically significant at the 0.05 level? Which way does the difference point?
+
+ANSWER HERE
+
+**Question 2:** Your colleague writes: "Assaults are no more common on weekends, data shows." Is that what this test found? Look at the confidence interval, then write a more accurate sentence.
+
+ANSWER HERE
+
+### Task 8: What could go wrong?
+
+**Question 1:** You chose to test weekends *after* seeing HW9's chart, which showed that Sundays were high. Why could that make a result look stronger than it is? How could you check whether the pattern holds up?
+
+ANSWER HERE
+
+**Question 2:** You just ran three tests. If you ran 20 tests on data where nothing was going on, about how many would come out "significant" at 0.05 by chance alone? What does that mean for a reporter who tests everything and writes about whatever comes up?
+
+ANSWER HERE
+
+**Question 3:** The test shows *that* domestic violence reports are higher on weekends. It doesn't show *why*. Name two possible explanations, and who you'd talk to about each one.
+
+ANSWER HERE
+
+### Task 9: Write it up
+
+Write a headline and a one-paragraph lede answering your editor's question. "Crime" is too broad a word for what you found, so be specific. Include the size of the difference, and don't use the terms "p-value," "statistically significant" or "Cohen's d."
+
+As in HW9, take care with how you write about domestic violence. Avoid language that makes it sound routine or inevitable, and don't suggest a cause that the data can't show.
+
+ANSWER HERE
+
+When you are finished, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

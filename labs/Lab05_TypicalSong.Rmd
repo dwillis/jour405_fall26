@@ -1,0 +1,194 @@
+---
+title: "Lab 5: What Does a Typical Song Sound Like?"
+name: REPLACE WITH YOUR NAME
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **descriptive statistics and distributions**. Answer these briefly before starting the lab.
+
+**R1.** What does the standard deviation tell you that the mean does not?
+
+ANSWER HERE
+
+**R2.** Describe what a right-skewed histogram looks like, and give an example of data that is often skewed.
+
+ANSWER HERE
+
+**R3.** If two datasets have the same mean but different standard deviations, how would their histograms differ?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's car theft data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/car_thefts_jan24.csv and draw a histogram of `count`. Try two different values for `binwidth`. Which one tells the story better?
+
+```{r}
+
+```
+
+## Lab
+
+Your editor wants a short piece on what a "typical" song from 2020 sounded like. Spotify scores songs on qualities like how danceable they are and how much talking they have, so there are plenty of numbers to work with.
+
+But "typical" is trickier than it sounds. For some measures the mean describes most songs well. For others it describes hardly any of them. In this lab you'll look at the shape of the data to figure out which is which.
+
+Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
+
+### Task 1: Load the tidyverse
+
+```{r}
+
+```
+
+### Task 2: Load the data
+
+Load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/spotify_2020.csv into a dataframe called `spotify`, then run `glimpse()` on it.
+
+```{r}
+
+```
+
+We'll use three of the columns:
+
+* `danceability`: how suitable a song is for dancing, from 0 (not at all) to 1 (very)
+* `speechiness`: how much of a song is spoken words, from 0 (almost none) to 1 (all talking)
+* `popularity`: how popular a song is on Spotify, from 0 to 100
+
+**Answer this question:** How many songs are in the data? Spotify's own software calculates these scores. What would you want to know about how it does that before you quoted them in a story?
+
+ANSWER HERE
+
+### Task 3: Summarize danceability
+
+Calculate the mean, median and standard deviation of `danceability` in a single `summarize()`.
+
+```{r}
+
+```
+
+**Answer this question:** How far apart are the mean and the median? Based on that alone, what do you expect the histogram to look like?
+
+ANSWER HERE
+
+### Task 4: Chart it
+
+Make a histogram of `danceability` with a red line for the mean and blue lines one standard deviation above and below it. Use the code from the CarThefts activity as your guide. The scores only run from 0 to 1, so you'll need a much smaller `binwidth`: try 0.05.
+
+```{r}
+
+```
+
+**Answer this question:** Is the distribution roughly normal, or is it skewed? Describe its shape in words a reader would understand.
+
+ANSWER HERE
+
+### Task 5: How many songs are "typical"?
+
+In a normal distribution, about 68% of values fall within one standard deviation of the mean. Let's see how close danceability comes. Replace the REPLACE_ME values with the column name.
+
+```{r}
+spotify |>
+  summarize(
+    low = mean(danceability) - sd(danceability),
+    high = mean(danceability) + sd(danceability),
+    pct_within_1_sd = mean(REPLACE_ME >= low & REPLACE_ME <= high) * 100
+  )
+```
+
+**Answer this question:** Complete this sentence: "About ___% of songs scored between ___ and ___ for danceability." Is that close to what you'd expect from a normal distribution?
+
+ANSWER HERE
+
+### Task 6: Now try speechiness
+
+First calculate the mean, median and standard deviation of `speechiness`.
+
+```{r}
+
+```
+
+Now chart it. This time we'll draw the mean in red and the median in dark green. Replace the REPLACE_ME values.
+
+```{r}
+spotify |>
+  ggplot() +
+  geom_histogram(aes(x = REPLACE_ME), binwidth = 0.02, fill = "gray70", color = "white") +
+  geom_vline(aes(xintercept = mean(REPLACE_ME)), color = "red", linetype = "dashed", linewidth = 1) +
+  geom_vline(aes(xintercept = median(REPLACE_ME)), color = "darkgreen", linetype = "dashed", linewidth = 1) +
+  labs(
+    title = "How Much Talking Is in a Song?",
+    subtitle = "Red line: mean. Green line: median.",
+    x = "Speechiness",
+    y = "Number of songs",
+    caption = "Source: Spotify"
+  ) +
+  theme_minimal()
+```
+
+**Answer this question:** Which direction is this skewed? Which is higher, the mean or the median, and what is pulling them apart?
+
+ANSWER HERE
+
+### Task 7: When the standard deviation misleads
+
+Let's use the mean and standard deviation to describe speechiness anyway, and see what happens. You don't need to change this code.
+
+```{r}
+spotify |>
+  summarize(
+    two_sd_below = mean(speechiness) - 2 * sd(speechiness),
+    lowest_actual_score = min(speechiness),
+    pct_below_mean = mean(speechiness < mean(speechiness)) * 100
+  )
+```
+
+**Answer this question:** What's wrong with the number in `two_sd_below`? What share of songs score below the mean? If you told readers that the mean was the "typical" song, how would you be misleading them?
+
+ANSWER HERE
+
+### Task 8: Who's in the tail?
+
+The songs in a long tail are often where the story is. Use `arrange()` and `desc()` to sort the songs by speechiness, use `select()` to keep `name`, `artists` and `speechiness`, and show the top 10 with `head(10)`.
+
+```{r}
+
+```
+
+**Answer this question:** Look up or listen to one or two of these songs. What kind of music has the highest speechiness scores? Does that help explain the shape of the histogram?
+
+ANSWER HERE
+
+### Task 9: Your turn: popularity
+
+Do the same work for `popularity` on your own: calculate the mean, median and standard deviation, then make a histogram. Popularity runs from 0 to 100, so choose a `binwidth` that makes sense.
+
+```{r}
+
+```
+
+**Answer this question:** Which direction is this one skewed? What do you notice at the far left of the histogram, and what might explain it? What would you check before writing about those songs?
+
+ANSWER HERE
+
+### Task 10: Mean or median?
+
+**Question 1:** For each of the three measures, would you use the mean or the median to describe a typical song? Give a reason for each.
+
+- Danceability:
+- Speechiness:
+- Popularity:
+
+**Question 2:** Write a lede and one more paragraph for your editor describing the typical song of 2020. Use at least two numbers, and explain what the scores mean without using the words "distribution," "skewed" or "standard deviation."
+
+ANSWER HERE
+
+**Question 3:** We don't know how these songs were chosen, and some appear more than once. How could that affect your story?
+
+ANSWER HERE
+
+When you are finished, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

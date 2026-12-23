@@ -163,12 +163,13 @@ period_rates <- theft_data |>
   group_by(time_period) |>
   summarize(
     mean_rate = mean(theft_rate),
-    se = sd(theft_rate) / sqrt(n()),
+    months = n(),
+    se = sd(theft_rate) / sqrt(months),
     .groups = "drop"
   ) |>
   mutate(
-    lower_ci = mean_rate - qt(0.975, n() - 1) * se,
-    upper_ci = mean_rate + qt(0.975, n() - 1) * se
+    lower_ci = mean_rate - qt(0.975, months - 1) * se,
+    upper_ci = mean_rate + qt(0.975, months - 1) * se
   )
 
 # Ensure time period is ordered correctly
@@ -187,6 +188,8 @@ ggplot(period_rates, aes(x = time_period, y = mean_rate, fill = time_period)) +
 ## Conclusion
 
 This analysis has examined whether there are significant differences in car theft rates between the pre-spike period (before 2023), the spike year (2023), and the post-spike period (after 2023).
+
+One caution: ANOVA assumes each observation is independent. Months aren't, because a high month tends to be followed by another high month. That means the real uncertainty is larger than these p-values suggest.
 
 **Task 6** Describe the results of the Tukey's test and chart showing confidence intervals. Is there a significant difference between the three periods? In particular, is the difference between the pre-spike and post-spike periods real and significant? Write a headline and lede reporting these findings, focusing on the pre- and post-spike periods. (5 points)
 

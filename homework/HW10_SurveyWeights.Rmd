@@ -44,7 +44,7 @@ ggplot(nonvoters_data, aes(x = weight)) +
   )
 ```
 
-**Question 1:** Most weights cluster near 1.0, but some are much higher or lower. What does a weight of 0.2 tell you about that respondent's group in the sample? What about a weight of 3.5? Why might a pollster assign such extreme weights?
+**Question 1:** Most weights cluster near 1.0, but some are much higher or lower. What does a weight of 0.2 tell you about that respondent's group in the sample? What about a weight of 3? Why might a pollster assign such extreme weights?
 
 ANSWER HERE
 
@@ -150,6 +150,8 @@ ANSWER HERE
 ## Task 6: The UMD Belonging Survey (8 points)
 
 Earlier in class this week, we looked at the 2024 UMD Belonging and Community Survey. That survey had a 23% response rate and the report acknowledged "statistically significant differences" between the sample and the UMD population — but applied no weighting to correct for them.
+
+The [survey page](https://president.umd.edu/climate-survey) links to the findings summary. You'll need to sign in with your UMD account to open it.
 
 **Question 5:** Based on what you've learned in this assignment, write 2-3 paragraphs as if you were a reporter evaluating the UMD survey before writing a story based on it. Address: (1) what the lack of weighting means for how you'd use the results, (2) which groups in the UMD survey appeared most underrepresented based on Figures 1 and 2, and (3) what question you would ask the survey's authors before publishing.
 

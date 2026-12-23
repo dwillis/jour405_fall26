@@ -69,6 +69,14 @@ Then pick a school in your home county or one near campus and use `filter()` to 
 
 ANSWER HERE
 
+Now use `filter()` to look at only the schools where `pct_mmr` is 100, and compare their two new columns. `ntile()` splits schools into equal-sized groups even when they're tied, while `percent_rank()` gives tied schools the same rank. Which one would you use in a story, and why?
+
+```{r}
+
+```
+
+ANSWER HERE
+
 ### Task 7: Compare counties
 
 Use `group_by()` and `summarize()` to calculate, for each county, the number of schools and the median `pct_mmr`. Then add a column with each county's `percent_rank()` and sort the counties from lowest median to highest.

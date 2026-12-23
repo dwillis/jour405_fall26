@@ -2,7 +2,7 @@
 title: "JOUR405 Practice Midterm"
 ---
 
-This practice exam covers weeks 1 through 7: loading and exploring data, percent change, rates, percentiles, mean and standard deviation, histograms, z-scores, probability, and sampling. It is about the same length and difficulty as the real midterm. You may use your cookbook, the explainers and your own past work.
+This practice exam covers weeks 1 through 7: loading and exploring data, percent change, rates, percentiles, mean and standard deviation, histograms, z-scores, probability, and sampling. It is about the same length and difficulty as the real midterm. As on the real midterm, you may use only your cookbook.
 
 There are two datasets:
 

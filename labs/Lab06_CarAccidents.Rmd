@@ -20,7 +20,7 @@ ANSWER HERE
 
 ANSWER HERE
 
-**R3.** In the Monty Hall problem, why does switching doors improve your odds?
+**R3.** Two athletes play different sports, so their statistics can't be compared directly. How can z-scores show whose season was more unusual?
 
 ANSWER HERE
 

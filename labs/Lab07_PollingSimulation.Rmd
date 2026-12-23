@@ -20,6 +20,10 @@ ANSWER HERE
 
 ANSWER HERE
 
+**R4.** In the Monty Hall problem, why does switching doors improve your odds?
+
+ANSWER HERE
+
 **R skill.** Run the code below twice. Then add `set.seed(405)` as the first line and run it twice more. What changed, and why does `set.seed()` matter for reproducible work?
 
 ```{r}

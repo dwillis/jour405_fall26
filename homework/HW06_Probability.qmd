@@ -68,9 +68,9 @@ ANSWER HERE
 
 ### Task 4: From z-scores to probability with pnorm() (4 points)
 
-Remember the car thefts z-score activity from class? Well, I want to return to that briefly, introduce a new tool called pnorm() and then apply it here. So open that CarTheftZScores notebook and, at the bottom, copy and paste in the contents here: https://gist.githubusercontent.com/dwillis/25102889f576b1707576b85e0be0c353/raw/1ca2be9636497cb5293ff7b1f4e6ed8e27a9e049/car_theft_pnorm.rmd
+Remember the CarTheftZScores activity from class? Open that notebook and reread the section called "How likely is a specific car theft month?" near the end. Re-run its code if you need a refresher.
 
-Re-run all of the blocks in CarTheftZScores notebook, including the code you just pasted in. What's happening there is you are using a function called `pnorm()` to find the probability of a value being less than or equal to a certain z-score. The basic formula to find that probability is:
+In that section, we used a function called `pnorm()` to find the probability of a value being greater than a certain z-score. The basic formula to find that probability is:
 
 ```
 1 - pnorm(z_score)
@@ -100,7 +100,7 @@ actual_prob <- sum(wh_paid$SALARY > 150000) / total_n
 actual_prob
 ```
 
-**Write a sentence describing this probability in plain English. How does the normal approximation (prob_less) compare to the actual percentage?**
+**Write a sentence describing this probability in plain English. How does the normal approximation (prob_more) compare to the actual percentage?**
 
 ANSWER HERE
 

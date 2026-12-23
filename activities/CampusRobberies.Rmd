@@ -12,7 +12,7 @@ In November 2026, Stories Beneath the Shell [reported](https://storiesbeneaththe
 
 Your editor asks: **Is this area getting more dangerous, or is this the kind of thing that happens from time to time?**
 
-We'll use probability to help answer that. Two things to keep in mind:
+We'll use probability, and Tuesday's z-scores, to help answer that. Two things to keep in mind:
 
 - Someone was hurt. Saying a crime is rare is not the same as saying it doesn't matter.
 - We're building on this story, not grading it. Do not try to identify the victim.
@@ -86,65 +86,64 @@ monthly_stats
 
 ANSWER HERE
 
-### Task 4: What would chance look like?
+### Task 4: Try a z-score
 
-Suppose nothing ever changed: every month had the same underlying risk, and robberies happened at random. We'd still see some quiet months and some busy ones. `rpois()` simulates that. We give it the number of months and the average per month, and it makes up a random count for each one.
+The busiest months in this data had four robberies. That sounds alarming when the average is about one. How unusual is it?
 
-Replace the REPLACE_ME with the average you calculated in Task 3. You can use `monthly_stats$avg_per_month`.
+On Tuesday we used a z-score and `pnorm()` to estimate how likely a value is. Let's do the same thing here. Replace the REPLACE_ME values with the number of robberies in the busiest months.
 
 ```{r}
-set.seed(405)
+busy_month <- monthly |>
+  summarize(
+    z_score = (REPLACE_ME - mean(n)) / sd(n),
+    normal_estimate = 1 - pnorm(z_score),
+    actual_share = mean(n >= REPLACE_ME)
+  )
 
-avg <- REPLACE_ME
+busy_month
+```
 
-simulated <- tibble(
-  month = all_months,
-  n = rpois(109, avg)
-)
+`normal_estimate` is how often the normal curve says we should see a month with that many robberies or more. `actual_share` is how often it really happened.
 
-both <- bind_rows(
-  "Actual" = monthly,
-  "Simulated" = simulated,
-  .id = "source"
-)
+Now look at the shape of the data.
 
-ggplot(both, aes(x = month, y = n)) +
-  geom_col(fill = "steelblue") +
-  facet_wrap(~source, ncol = 1) +
+```{r}
+ggplot(monthly, aes(x = n)) +
+  geom_histogram(binwidth = 1, fill = "steelblue", color = "white") +
   labs(
-    title = "Robberies Within a Mile of 48th Avenue, by Month",
-    subtitle = "One of these charts is made up of random numbers",
-    x = NULL,
-    y = "Robberies",
+    title = "Most Months Have No Robberies or One",
+    subtitle = "Robberies per month within a mile of 48th Avenue, February 2017-February 2026",
+    x = "Robberies in a month",
+    y = "Number of months",
     caption = "Source: Prince George's County police data"
   ) +
   theme_minimal()
 ```
 
-**Answer this question:** If the charts weren't labeled, could you tell which one was real? Find the busiest stretch in the simulated chart. What headline might someone write about it, even though nothing changed?
+**Answer this question:** How far apart are the normal curve's estimate and what actually happened? Use the histogram to explain why the normal curve does badly here. What mistake could a reporter make by relying on the z-score alone?
 
 ANSWER HERE
 
-### Task 5: How unusual was the busiest month?
+### Task 5: What would chance look like? (we'll do this together)
 
-The busiest months in the real data had four robberies. That sounds alarming when the average is about one. But we're looking at 109 months, which gives an unusual month plenty of chances to turn up.
+You don't need to write any code for this one. Suppose nothing ever changed: every month had the same underlying risk, and robberies happened at random. How often would we still get a month with four or more?
 
-Let's simulate the whole period 1,000 times and record the busiest month each time.
+`rpois()` makes up a random count for each of our 109 months, using the real average. We'll do that 1,000 times and record the busiest month each time. We'll use simulations like this again next week.
 
 ```{r}
 set.seed(405)
 
-busiest <- replicate(1000, max(rpois(109, avg)))
+busiest <- replicate(1000, max(rpois(109, monthly_stats$avg_per_month)))
 
 # Share of simulations where the busiest month had at least four robberies
-mean(busiest >= REPLACE_ME)
+mean(busiest >= 4)
 ```
 
-**Answer this question:** How often did chance alone produce a month with four or more robberies? What does that tell you about a police department or a news story that points to a single bad month?
+**Answer this question:** How often did chance alone produce at least one month with four or more robberies? What does that tell you about a police department or a news story that points to a single bad month?
 
 ANSWER HERE
 
-### Task 6: Change the frame
+### Task 6: Change the frame (optional)
 
 The answer to "how many robberies happen near here?" depends on what "near" means. Try half a mile and two miles.
 
@@ -173,7 +172,7 @@ One student in the story reasoned that at a university of about 40,000 people, "
 
 ANSWER HERE
 
-**Question 2:** Our real data looks a lot like random chance around a steady average. Does that *prove* the risk hasn't changed? What can't this data tell us?
+**Question 2:** Task 5 showed that a steady average could easily produce the busiest months we saw. Does that *prove* the risk hasn't changed? What can't this data tell us?
 
 ANSWER HERE
 

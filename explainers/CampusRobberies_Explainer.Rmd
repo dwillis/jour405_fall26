@@ -36,31 +36,43 @@ share_with_any = mean(n >= 1)
 
 `n >= 1` gives TRUE or FALSE for each month. R treats TRUE as 1 and FALSE as 0, so the average is the share that are TRUE. A result of 0.25 means 25 percent of months. That is also the probability of picking such a month at random.
 
+## Comparing a normal estimate with the real share
+
+```
+monthly |>
+  summarize(
+    z_score = (4 - mean(n)) / sd(n),
+    normal_estimate = 1 - pnorm(z_score),
+    actual_share = mean(n >= 4)
+  )
+```
+
+The first two lines repeat Tuesday's method: turn a value into a z-score, then use `1 - pnorm()` to estimate the probability of a value that high or higher. You can use `z_score` on the next line because `summarize()` creates columns in order. `actual_share` counts what really happened, using the same `mean()` trick as above.
+
+`pnorm()` assumes the data follows a normal curve. It will give you an answer whether or not that's true, so checking it against the real share is a good habit.
+
+## A histogram of small counts
+
+```
+ggplot(monthly, aes(x = n)) +
+  geom_histogram(binwidth = 1)
+```
+
+The values are whole numbers from 0 to 4, so `binwidth = 1` gives each one its own bar.
+
 ## Simulating random counts with `rpois()`
 
 ```
 set.seed(405)
-rpois(109, avg)
+rpois(109, monthly_stats$avg_per_month)
 ```
 
-`rpois()` makes up random counts of events that happen independently at a steady average rate. The first number is how many counts you want (here, one for each of 109 months) and the second is the average. The "pois" is short for Poisson, the name of this distribution. `set.seed()` makes the random numbers come out the same way each time you run the code.
-
-## Stacking two tables with `bind_rows()`
-
-```
-both <- bind_rows(
-  "Actual" = monthly,
-  "Simulated" = simulated,
-  .id = "source"
-)
-```
-
-`bind_rows()` puts one table on top of another. The names in quotes go into a new column, called `source`, so we know which table each row came from. `facet_wrap(~source, ncol = 1)` then draws a separate chart for each one, using the same scale.
+`rpois()` makes up random counts of events that happen independently at a steady average rate. The first number is how many counts you want (here, one for each of 109 months) and the second is the average. The "pois" is short for Poisson, the name of this distribution. It suits small counts better than the normal curve does because it only produces whole numbers and never goes below zero. `set.seed()` makes the random numbers come out the same way each time you run the code.
 
 ## Repeating a simulation with `replicate()`
 
 ```
-busiest <- replicate(1000, max(rpois(109, avg)))
+busiest <- replicate(1000, max(rpois(109, monthly_stats$avg_per_month)))
 ```
 
 `replicate()` runs the same code many times and saves each result. Read it from the inside out: simulate 109 months, find the largest count with `max()`, and do that 1,000 times.
@@ -82,6 +94,10 @@ nearby |>
   summarize(avg = mean(n))
 ```
 
+**Trusting `pnorm()` when the data isn't close to normal:**
+
+Counts that are usually 0 or 1 pile up on the left and can't go below zero. The normal curve badly underestimates how often the higher counts happen. Look at a histogram before you use `pnorm()`.
+
 **Treating "looks like chance" as proof that nothing changed:**
 
-If the real data looks like the simulation, it means the data is *consistent with* a steady rate. With counts this small, a real but modest change could be hard to see.
+If a simulation of chance can produce what you saw, it means the data is *consistent with* a steady rate. With counts this small, a real but modest change could be hard to see.

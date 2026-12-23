@@ -169,10 +169,10 @@ ANSWER HERE
 
 ### Looking ahead to Lab 9
 
-In Lab 9 you'll do the same steps with monthly car thefts in Prince George's County, where each month plays the role of a student:
+In Lab 9 you'll do the same steps with movie lengths, where each movie plays the role of a student. This time you'll draw your own random sample, and then find out whether your interval was right:
 
 * **Task 3 above → Lab 9 Task 4:** calculate the standard error and margin of error in one `summarize()`.
-* **Task 4 above → Lab 9 Task 5:** build the interval and check a county official's claims against it.
-* **Task 6 above → Lab 9 Task 6:** chart the data with the interval.
-* **Task 7 above → Lab 9 Task 7:** see what more months of data would do.
-* **Task 8 above → Lab 9 Task 8:** write a headline and lede that reflect the uncertainty.
+* **Task 4 above → Lab 9 Task 5:** build the interval.
+* **Task 5 above → Lab 9 Task 6:** check two claims against it.
+* **Task 7 above → Lab 9 Task 8:** see what a bigger sample does.
+* **Task 8 above → Lab 9 Task 9:** write a headline and lede that reflect the uncertainty.

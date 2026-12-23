@@ -1,0 +1,246 @@
+---
+title: "Lab 9: How Long Are Movies Now?"
+name: REPLACE WITH YOUR NAME
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+options(pillar.sigfig = 5)  # show enough digits to compare numbers
+```
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **confidence intervals**. Answer these briefly before starting the lab.
+
+**R1.** What does a 95% confidence interval tell you, and what does it not tell you?
+
+ANSWER HERE
+
+**R2.** How is the standard error related to the standard deviation and the sample size?
+
+ANSWER HERE
+
+**R3.** What happens to a confidence interval when the sample size gets larger?
+
+ANSWER HERE
+
+**R skill.** Reload Tuesday's sleep data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/sleep_data.csv and calculate the mean, standard deviation and number of rows in a single `summarize()`. You'll need to load the tidyverse first.
+
+```{r}
+
+```
+
+## Lab
+
+Your editor just sat through another long movie and wants a story. The question: **Are movies really two hours long now?**
+
+Imagine you had to look up every running time by hand. You couldn't check thousands of movies, but you could check 40. In this lab you'll draw your own random sample of 40 movies and use a confidence interval to estimate the average length of *all* of them.
+
+Then you'll do something reporters almost never get to do: find out whether your interval was right.
+
+Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
+
+### Task 1: Load the tidyverse
+
+```{r}
+
+```
+
+### Task 2: Load the movies
+
+This data comes from IMDb and lists movies from 2024 through 2026. Many are obscure, so we'll keep only the ones that at least 1,000 IMDb users have rated and that have a running time listed. **Those movies are our population.**
+
+```{r}
+movies <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/movies_since_2024.csv") |>
+  filter(numVotes >= 1000, !is.na(runtimeMinutes)) |>
+  select(primaryTitle, startYear, runtimeMinutes, genres, numVotes)
+
+nrow(movies)
+```
+
+Don't calculate the average length of all the movies yet. We'll get there in Task 7.
+
+**Answer this question:** How many movies are in our population? Before you go any further, what's your guess for their average length in minutes?
+
+ANSWER HERE
+
+### Task 3: Draw your own sample
+
+Everyone in class should have a *different* sample. Pick any four-digit number (not 1234, and not the same one as your neighbor) and put it in `set.seed()`. That makes your sample random but repeatable: you'll get the same movies every time you run this block. Then set the sample size to 40.
+
+```{r}
+set.seed(REPLACE_ME)
+
+my_sample <- movies |>
+  slice_sample(n = REPLACE_ME)
+
+my_sample
+```
+
+**Answer this question:** Look through your movies. Which are the longest and shortest? Why is it better to let R pick 40 at random than to choose 40 movies you've heard of?
+
+ANSWER HERE
+
+### Task 4: Calculate the margin of error
+
+These are the same steps we used for sleep on Tuesday. Replace the REPLACE_ME values.
+
+```{r}
+my_stats <- my_sample |>
+  summarize(
+    mean_minutes = mean(runtimeMinutes),
+    sd_minutes = sd(REPLACE_ME),
+    n = n(),
+    se_minutes = sd_minutes / sqrt(REPLACE_ME),
+    margin_error = qt(0.975, df = n - 1) * se_minutes
+  )
+
+my_stats
+```
+
+**Answer this question:** Complete this sentence: "The average movie is about ___ minutes long, plus or minus ___ minutes." Then explain what the "plus or minus" part means to someone who has never taken statistics.
+
+ANSWER HERE
+
+### Task 5: Build your confidence interval
+
+Replace the REPLACE_ME values.
+
+```{r}
+my_stats <- my_stats |>
+  mutate(
+    ci_lower = mean_minutes - REPLACE_ME,
+    ci_upper = mean_minutes + REPLACE_ME
+  )
+
+my_stats |>
+  select(mean_minutes, margin_error, ci_lower, ci_upper)
+```
+
+**Add your lower and upper bounds to the class list.** We'll use everyone's in Task 7.
+
+### Task 6: Check two claims
+
+- Your editor says: "The average movie is two hours long."
+- A film critic says: "The average movie is still about 90 minutes."
+
+Replace the REPLACE_ME values with each claim, in minutes.
+
+```{r}
+claims <- tibble(
+  claim = c("Editor", "Critic"),
+  minutes = c(REPLACE_ME, REPLACE_ME)
+)
+
+claims |>
+  mutate(inside_interval = minutes >= my_stats$ci_lower & minutes <= my_stats$ci_upper)
+```
+
+**Answer this question:** Which claims fit your data, and which don't? If a claim is inside your interval, does that *prove* it's true? What else could be true?
+
+ANSWER HERE
+
+### Task 7: Were you right?
+
+Usually this is where a reporter has to stop. But we have the whole population, so we can look up the answer.
+
+```{r}
+true_mean <- mean(movies$runtimeMinutes)
+
+true_mean
+```
+
+**Question 1:** Did your interval capture the true average? How far off was your sample's average?
+
+ANSWER HERE
+
+**Question 2:** Look at the class list. How many intervals captured the true average, and how many missed? If someone's interval missed, does that mean they made a mistake?
+
+ANSWER HERE
+
+Our class is only so big, so let's have R do what we just did 100 times: draw 40 movies, build an interval and check it. You don't need to change this code.
+
+```{r}
+set.seed(405)
+
+many_samples <- map(1:100, \(i) slice_sample(movies, n = 40)) |>
+  list_rbind(names_to = "sample") |>
+  group_by(sample) |>
+  summarize(
+    mean_minutes = mean(runtimeMinutes),
+    margin_error = qt(0.975, df = n() - 1) * sd(runtimeMinutes) / sqrt(n())
+  ) |>
+  mutate(
+    ci_lower = mean_minutes - margin_error,
+    ci_upper = mean_minutes + margin_error,
+    result = if_else(ci_lower <= true_mean & ci_upper >= true_mean, "Captured", "Missed")
+  )
+
+many_samples |>
+  count(result)
+```
+
+```{r}
+ggplot(many_samples, aes(y = sample, color = result)) +
+  geom_segment(aes(x = ci_lower, xend = ci_upper, yend = sample)) +
+  geom_point(aes(x = mean_minutes), size = 1) +
+  geom_vline(xintercept = true_mean, linetype = "dashed") +
+  scale_color_manual(values = c("Captured" = "gray60", "Missed" = "red")) +
+  labs(
+    title = "100 Samples, 100 Confidence Intervals",
+    subtitle = "Each line is one sample of 40 movies. Dashed line: the true average.",
+    x = "Movie length in minutes",
+    y = "Sample number",
+    color = NULL,
+    caption = "Source: IMDb"
+  ) +
+  theme_minimal()
+```
+
+**Question 3:** How many of the 100 intervals captured the true average? Use that to explain what "95% confident" means. (Hint: it describes how often the *method* works.)
+
+ANSWER HERE
+
+### Task 8: Get a bigger sample
+
+Now suppose you had time to look up 160 movies, four times as many. Replace the REPLACE_ME with 160.
+
+```{r}
+set.seed(405)
+
+bigger_stats <- movies |>
+  slice_sample(n = REPLACE_ME) |>
+  summarize(
+    mean_minutes = mean(runtimeMinutes),
+    n = n(),
+    margin_error = qt(0.975, df = n - 1) * sd(runtimeMinutes) / sqrt(n),
+    ci_lower = mean_minutes - margin_error,
+    ci_upper = mean_minutes + margin_error
+  )
+
+bind_rows(my_stats, bigger_stats) |>
+  select(n, mean_minutes, margin_error, ci_lower, ci_upper)
+```
+
+**Answer this question:** You did four times the work. How much smaller did the margin of error get? Check the editor's two-hour claim against the bigger sample's interval. Is your answer the same as in Task 6? If you were on deadline, would the extra work be worth it?
+
+ANSWER HERE
+
+### Task 9: Write it up
+
+**Question 1:** Write a headline and a one-paragraph lede answering your editor's question. For this one, pretend you never saw the true average: use only your own sample of 40, and include the margin of error or the interval.
+
+ANSWER HERE
+
+**Question 2:** Our population is movies from 2024 through 2026 that at least 1,000 IMDb users rated. Name one kind of movie that leaves out, and explain how it could affect the average. Would a bigger sample fix that problem?
+
+ANSWER HERE
+
+**Question 3:** The headline says movies are long *now*. Can this data tell you whether they're getting *longer*? What else would you need?
+
+ANSWER HERE
+
+
+When you are finished, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

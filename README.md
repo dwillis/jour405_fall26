@@ -21,7 +21,7 @@ jour405_fall26/
 ├── labs/             <- Thursday labs, started in class and graded
 ├── homework/         <- Outside work you complete on your own
 ├── midterm/          <- Practice midterm
-├── extras/           <- Activities and homework not on this semester's schedule
+├── extras/           <- Activities, labs and homework not on this semester's schedule
 ├── project/          <- Your final project files
 ├── SCHEDULE.md       <- What we do each week
 ├── cookbook.Rmd      <- Your personal reference guide, one entry a week
@@ -50,7 +50,7 @@ A practice midterm covering weeks 1 through 7. You can use your cookbook during 
 
 ### `extras/`
 
-Activities and homework that aren't on this semester's schedule. Your instructor may assign one as a substitute or make-up.
+Activities, labs and homework that aren't on this semester's schedule. Your instructor may assign one as a substitute or make-up.
 
 ### `cookbook.Rmd`
 

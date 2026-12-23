@@ -31,7 +31,7 @@ t.test(after, before)
 
 ## Lab
 
-You previously calculated the mean, margin of error and confidence interval for monthly car thefts in Prince George's County. Your editor now wants to know: it _looks_ like car thefts are decreasing lately, but is that change real, and how big is it? In this assignment, you'll use significance testing and effect size to answer those questions. Load the tidyverse and the data to get started.
+You've worked with monthly car thefts in Prince George's County before. Your editor now wants to know: it _looks_ like they are decreasing lately, but is that change real, and how big is it? In this assignment, you'll use significance testing and effect size to answer those questions. Load the tidyverse and the data to get started.
 
 ### Task 1: Load the tidyverse and the data
 

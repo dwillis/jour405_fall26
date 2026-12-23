@@ -260,60 +260,6 @@ unusual_rates <- unusual_count_by_dow |>
 unusual_rates |> kable(digits = 2)
 ```
 
-## Monthly Patterns
-
-Let's examine if certain months have more unusual days:
-
-```{r monthly-patterns}
-# Extract month from date for seasonal analysis
-accidents <- accidents |>
-  mutate(month_of_year = month(date, label = TRUE))
-
-# Calculate average accidents by month
-monthly_pattern <- accidents |>
-  group_by(month_of_year) |>
-  summarize(
-    avg_accidents = mean(total),
-    median_accidents = median(total)
-  )
-
-# Plot monthly pattern
-ggplot(monthly_pattern, aes(x = month_of_year, y = avg_accidents, group = 1)) +
-  geom_line() +
-  geom_point() +
-  theme_minimal() +
-  labs(title = "Average Daily Accidents by Month",
-       x = "Month",
-       y = "Average Number of Accidents",
-       caption = "Source: Prince George's County Accident Data")
-
-# Calculate month-adjusted z-scores
-accidents <- accidents |>
-  group_by(month_of_year) |>
-  mutate(
-    monthly_mean = mean(total),
-    monthly_sd = sd(total),
-    monthly_z_score = (total - monthly_mean) / monthly_sd
-  ) |>
-  ungroup()
-
-# Find days with unusual monthly z-scores
-unusual_monthly <- accidents |>
-  filter(abs(monthly_z_score) > 2) |>
-  arrange(desc(abs(monthly_z_score)))
-
-# Display top days that are unusual for their month
-unusual_monthly |>
-  head(10) |>
-  select(date, month_of_year, day_of_week, total, monthly_mean, monthly_z_score) |>
-  kable(digits = 2)
-```
-
-### Task 8 (2 points)
-Based on the monthly pattern analysis, which months have the highest and lowest average accidents? Develop a hypothesis about why these seasonal patterns exist.
-
-ANSWER HERE
-
 ## Identifying Extreme Outliers
 
 Let's look specifically at days with extremely unusual accident counts (z-scores beyond ±3):
@@ -334,12 +280,12 @@ if(nrow(extreme_outliers) > 0) {
 }
 ```
 
-### Task 9 (2 points)
+### Task 8 (2 points)
 For the extreme outliers identified (z-scores beyond ±3), what do they have in common?
 
 ANSWER HERE
 
 ## Your Best Story Pitch
 
-### Task 10 (5 points)
+### Task 9 (5 points)
 Based on all the analyses performed, craft your best story pitch, including a headline and lede. Be sure to include what kinds of sources/people you'd talk to for the story.

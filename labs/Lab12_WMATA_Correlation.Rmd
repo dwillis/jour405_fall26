@@ -64,14 +64,42 @@ Based on the correlation coefficient and the scatterplot, describe the relations
 
 ANSWER HERE
 
-### Task 6: Identify outliers
+### Task 6: Weekdays vs. weekends
+
+Before you report a correlation, ask whether something else could be driving both numbers. Far fewer people ride either system on weekends. Could that be part of what you're seeing?
+
+Let's split the days into two groups and calculate the correlation for each. Replace the REPLACE_ME values with the ridership columns. This code assumes your dataframe is called `wmata`; if you used a different name, change it.
+
+```{r}
+wmata <- wmata |>
+  mutate(day_type = if_else(weekday %in% c("Sat", "Sun"), "Weekend", "Weekday"))
+
+wmata |>
+  group_by(day_type) |>
+  summarize(
+    days = n(),
+    correlation = cor(REPLACE_ME, REPLACE_ME, method = "pearson")
+  )
+```
+
+Now remake your scatterplot from Task 4, adding `color = day_type` inside `aes()`.
+
+```{r}
+
+```
+
+How do the two correlations compare with the one you calculated in Task 3? Why would mixing weekdays and weekends together make the overall correlation look stronger? Does your answer to your editor from Task 5 still hold up?
+
+ANSWER HERE
+
+### Task 7: Identify outliers
 
 Looking at your scatterplot, you should see some points that don't fit the overall pattern — days where bus and rail ridership diverge. Using `mutate()`, create a new column called `bus_rail_ratio` that divides bus ridership by rail ridership. Then use `arrange()` to find the days with the highest and lowest ratios. What do those days tell you? Are there events or patterns that might explain why the two modes diverged on those days?
 
 ```{r}
 ```
 
-### Task 7: Write a pitch
+### Task 8: Write a pitch
 
 Based on everything you've found, write 2-3 sentences pitching a story to your editor. What's the main finding, and what would you want to report out next?
 

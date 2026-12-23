@@ -30,7 +30,7 @@ ANSWER HERE
 
 In this assignment, we will be working with a dataset of total crimes reported by Maryland cities for two consecutive years. You'll load the data, calculate the violent and property crime rates for each city for both years, and then calculate the percentage change in the crime rates between the two years. You'll also write a short story based on your findings.
 
-### Task 1: Load the Tidyverse and Janitor
+### Task 1: Load the Tidyverse and Janitor (1 point)
 
 You will need to load the tidyverse library and the janitor library
 
@@ -39,43 +39,43 @@ You will need to load the tidyverse library and the janitor library
 
 Then you'll load the data from the web. The URL for the data is: https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/md_cities_crime_2019_2020.csv. You will create a dataframe called `md_cities` that contains the data from this URL.
 
-### Task 2: Load the Data
+### Task 2: Load the Data (1 point)
 
 ```{r}
 ```
-### Task 3: Calculating Rates
+### Task 3: Calculating Rates (4 points)
 
 Calculate violent and property crime rates for each city for both years using `mutate()`. You'll create four new columns: `violent_rate_2019`, `property_rate_2019`, `violent_rate_2020`, and `property_rate_2020`. You'll need to figure out the proper unit rate, given that there are varying populations. There's no perfect choice; choose the one that works best for you. Save the results to a new dataframe called `md_cities_rates`.
 
 ```{r}
 ```
 
-### Task 4: Describe the Rates
+### Task 4: Describe the Rates (4 points)
 
 Examine the new dataframe, `md_cities_rates`, by clicking on it in the Environment tab in RStudio and sorting by the rate columns. Write a couple of sentences about the results, comparing and contrasting the cities with the highest rates (both violent and property) in 2019 and 2020. Do you see any patterns? What does this tell you about crime in Maryland cities? What's the story here?
 
 ANSWER HERE
 
 
-### Task 5: Calculate Percentage Change
+### Task 5: Calculate Percentage Change (4 points)
 
 Let's add two percentage change columns to your dataframe: one for violent crime rates and one for property crime rates. You'll calculate the percentage change between 2019 and 2020 for each city. Save the results to a new dataframe called `md_cities_change`.
 
 ```{r}
 ```
 
-### Task 6: Describe Percentage Changes
+### Task 6: Describe Percentage Changes (4 points)
 
 Look at the `md_cities_change` dataframe by clicking on it in the Environment tab in RStudio. Write a couple of sentences describing the percentage change results. What's more interesting here, the patterns or the outliers? What's the story in the data?
 
 ANSWER HERE
 
-### Task 7: Tell the Best Story
+### Task 7: Tell the Best Story (6 points)
 
 Write up a lede and nutgraf of a story with the _best_ story idea you've found in this assignment. The lede should be a single sentence that summarizes the most important information in the data. The nutgraf should be a paragraph that provides more context and explains why the data is important.
 
 ANSWER HERE
 
-### Task 8: Save Your Work and Put it on GitHub
+### Task 8: Save Your Work and Put it on GitHub (1 point)
 
 Save this notebook, then commit it to your local repository. Push the changes to your GitHub repository and submit the URL for this file in ELMS.

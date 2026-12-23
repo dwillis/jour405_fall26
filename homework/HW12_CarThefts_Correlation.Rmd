@@ -6,46 +6,46 @@ You've already worked with car thefts in Prince George's County. Now your editor
 
 Your task is to calculate the correlation between county population and car thefts, create a scatterplot, and identify the counties that don't fit the trend. Those outliers are where the stories are.
 
-### Task 1: Load the tidyverse
+### Task 1: Load the tidyverse (1 point)
 
 ```{r}
 ```
 
-### Task 2: Load the car thefts data
+### Task 2: Load the car thefts data (1 point)
 
 Load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/md_car_thefts.csv
 
 ```{r}
 ```
 
-### Task 3: Calculate the correlation coefficient
+### Task 3: Calculate the correlation coefficient (2 points)
 
 Use `summarize()` and the `cor()` function to calculate the correlation coefficient between population and 2023 car thefts, using the pearson method. Save the result to a dataframe called `thefts_cor`.
 
 ```{r}
 ```
 
-### Task 4: Create a scatterplot
+### Task 4: Create a scatterplot (3 points)
 
 Use `ggplot()` and `geom_point()` to create a scatterplot with population on the x-axis and 2023 car thefts on the y-axis. Add a linear trend line using `geom_smooth(method="lm")`. Be sure to label your axes and add a title.
 
 ```{r}
 ```
 
-### Task 5: Add county labels
+### Task 5: Add county labels (2 points)
 
 Recreate your scatterplot from Task 4, but replace `geom_point()` with `geom_text()` so you can see which county is which. Use `aes(label=county)` inside `geom_text()` and add `size=3` after the aes() to keep the labels readable. Which counties stand out as being above or below the trend line?
 
 ```{r}
 ```
 
-### Task 6: Describe the correlation
+### Task 6: Describe the correlation (4 points)
 
 Based on the correlation coefficient and the scatterplots, describe the relationship between population and car thefts. Is it strong? What does the scatterplot reveal that the correlation coefficient alone doesn't? Which counties are above the trend line (more thefts than population would predict) and which are below it?
 
 ANSWER HERE
 
-### Task 7: Take out the outliers
+### Task 7: Take out the outliers (4 points)
 
 A few unusual places can have a big effect on a correlation. Use `filter()` to remove Baltimore City and Prince George's County, then calculate the correlation coefficient again. (Hint: `filter(!county %in% c("Baltimore City", "Prince George's County"))` keeps every row except those two.)
 
@@ -56,7 +56,7 @@ How much did the correlation change? What does that tell you about the relations
 
 ANSWER HERE
 
-### Task 8: Think about what correlation doesn't tell us
+### Task 8: Think about what correlation doesn't tell us (3 points)
 
 You've now shown that population and car thefts are correlated. Write 2-3 sentences explaining why this does NOT mean that population *causes* car thefts. What other variables might explain the pattern? Why would it be misleading to write a headline like "Population Growth Drives Car Theft Surge"?
 

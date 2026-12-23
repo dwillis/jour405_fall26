@@ -6,13 +6,13 @@ Public health officials say a community needs about 95% of people vaccinated aga
 
 You'll use percentiles to answer that. Look back at `activities/VBPercentiles.Rmd` and `explainers/VBPercentiles_Explainer.Rmd` for the functions you need.
 
-### Task 1: Load the tidyverse
+### Task 1: Load the tidyverse (1 point)
 
 ```{r}
 
 ```
 
-### Task 2: Load the data
+### Task 2: Load the data (1 point)
 
 Load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/md_kindergarten_immunization_coverage.csv into a dataframe called `kinder`. Then run `glimpse()` on it.
 
@@ -22,7 +22,7 @@ Load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/
 
 The data covers three school years. Some schools have `redacted` set to `TRUE`; the state hides their numbers, usually because the school is very small, so their vaccination columns are empty.
 
-### Task 3: Narrow the data
+### Task 3: Narrow the data (2 points)
 
 Create a new dataframe called `kinder_25` that contains only the 2025-2026 school year and only rows where `redacted` is `FALSE`. One school that isn't redacted is still missing its MMR rate, so also keep only rows where `pct_mmr` is not missing: `!is.na(pct_mmr)`. Functions like `quantile()` stop with an error if they find a missing value. How many schools are left?
 
@@ -32,7 +32,7 @@ Create a new dataframe called `kinder_25` that contains only the 2025-2026 schoo
 
 ANSWER HERE
 
-### Task 4: Find the quartiles
+### Task 4: Find the quartiles (3 points)
 
 The `quantile()` function returns the value at a given percentile. For example, `quantile(pct_mmr, 0.25)` gives the value that 25% of schools fall below. Use `summarize()` to calculate the 10th, 25th, 50th, 75th and 90th percentiles of `pct_mmr`, naming the columns `p10`, `p25`, `p50`, `p75` and `p90`.
 
@@ -44,7 +44,7 @@ In a sentence or two, describe what these numbers tell you. What does it mean th
 
 ANSWER HERE
 
-### Task 5: How many schools fall short?
+### Task 5: How many schools fall short? (2 points)
 
 Using `filter()` and `nrow()`, or `summarize()` with `mean()`, find how many schools, and what percentage of schools, have an MMR rate below 95%.
 
@@ -54,7 +54,7 @@ Using `filter()` and `nrow()`, or `summarize()` with `mean()`, find how many sch
 
 ANSWER HERE
 
-### Task 6: Rank every school
+### Task 6: Rank every school (5 points)
 
 Add two columns to `kinder_25` using `mutate()`:
 
@@ -77,7 +77,7 @@ Now use `filter()` to look at only the schools where `pct_mmr` is 100, and compa
 
 ANSWER HERE
 
-### Task 7: Compare counties
+### Task 7: Compare counties (4 points)
 
 Use `group_by()` and `summarize()` to calculate, for each county, the number of schools and the median `pct_mmr`. Then add a column with each county's `percent_rank()` and sort the counties from lowest median to highest.
 
@@ -89,7 +89,7 @@ Which counties are at the bottom? Is there anything about them that might explai
 
 ANSWER HERE
 
-### Task 8: A caution about small schools
+### Task 8: A caution about small schools (4 points)
 
 Sort `kinder_25` by `pct_mmr` from lowest to highest and look at the `total_k_students` column for the schools at the bottom.
 
@@ -101,7 +101,7 @@ Why do small schools tend to show up at the extremes of a percentile ranking? Ho
 
 ANSWER HERE
 
-### Task 9: Write a lede
+### Task 9: Write a lede (3 points)
 
 Using your findings, write a two-sentence lede for a story about kindergarten measles vaccinations in Maryland. Use at least one percentile or percentage from your work.
 

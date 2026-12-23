@@ -32,39 +32,39 @@ Your editor has a theory: when Metro rail ridership drops, bus ridership drops t
 
 Your task is to calculate the correlation between daily bus and rail ridership and create a scatterplot to visualize the relationship. You'll also dig into what the outliers tell us.
 
-### Task 1: Load the tidyverse
+### Task 1: Load the tidyverse (1 point)
 
 ```{r}
 ```
 
-### Task 2: Load the WMATA daily ridership data
+### Task 2: Load the WMATA daily ridership data (1 point)
 
 Load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/wmata_daily.csv
 
 ```{r}
 ```
 
-### Task 3: Calculate the correlation coefficient
+### Task 3: Calculate the correlation coefficient (2 points)
 
 Use `summarize()` and the `cor()` function to calculate the correlation coefficient between bus and rail ridership, using the pearson method. Save the result to a dataframe called `wmata_cor`.
 
 ```{r}
 ```
 
-### Task 4: Create a scatterplot
+### Task 4: Create a scatterplot (3 points)
 
 Use `ggplot()` and `geom_point()` to create a scatterplot with rail ridership on the x-axis and bus ridership on the y-axis. Add a linear trend line using `geom_smooth(method="lm")`. Be sure to label your axes and add a title.
 
 ```{r}
 ```
 
-### Task 5: Describe the correlation
+### Task 5: Describe the correlation (3 points)
 
 Based on the correlation coefficient and the scatterplot, describe the relationship between bus and rail ridership. Is it positive or negative? Strong or weak? What does this tell your editor about whether the two systems rise and fall together?
 
 ANSWER HERE
 
-### Task 6: Weekdays vs. weekends
+### Task 6: Weekdays vs. weekends (6 points)
 
 Before you report a correlation, ask whether something else could be driving both numbers. Far fewer people ride either system on weekends. Could that be part of what you're seeing?
 
@@ -92,14 +92,14 @@ How do the two correlations compare with the one you calculated in Task 3? Why w
 
 ANSWER HERE
 
-### Task 7: Identify outliers
+### Task 7: Identify outliers (4 points)
 
 Looking at your scatterplot, you should see some points that don't fit the overall pattern — days where bus and rail ridership diverge. Using `mutate()`, create a new column called `bus_rail_ratio` that divides bus ridership by rail ridership. Then use `arrange()` to find the days with the highest and lowest ratios. What do those days tell you? Are there events or patterns that might explain why the two modes diverged on those days?
 
 ```{r}
 ```
 
-### Task 8: Write a pitch
+### Task 8: Write a pitch (5 points)
 
 Based on everything you've found, write 2-3 sentences pitching a story to your editor. What's the main finding, and what would you want to report out next?
 

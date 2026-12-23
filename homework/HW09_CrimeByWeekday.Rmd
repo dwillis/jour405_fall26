@@ -1,0 +1,164 @@
+---
+title: "HW9: Is There a Worst Day for Crime?"
+name: REPLACE WITH YOUR NAME
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+options(pillar.sigfig = 4)  # show enough digits to compare numbers
+```
+
+Your editor asks: **Is there a worst day of the week for crime in Prince George's County?**
+
+Some day will always have the highest average. The real question is whether it's higher by enough to report. In class and in Lab 9 you built one confidence interval at a time. Here you'll build seven at once, one for each day of the week, and use them to decide whether there's a story.
+
+The data comes from the county police department's daily crime reports for March through November 2026. Each row is one type of crime on one day. We'll treat those days as a sample of what a typical Monday, Tuesday and so on looks like.
+
+Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
+
+### Task 1: Load the tidyverse and the data
+
+Load the tidyverse, then load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/pg_daily_crime_2026.csv into a dataframe called `daily_crime`.
+
+```{r}
+
+```
+
+The columns are:
+
+* `date`: the day the crimes were reported for
+* `offense`: the type of crime
+* `first_count`: the number of crimes in the first report that included that day
+* `final_count`: the number in the last report that included that day
+
+We'll use `final_count` for now, and come back to `first_count` in Task 6.
+
+### Task 2: Make a guess
+
+This code adds the day of the week and counts the days for each type of crime.
+
+```{r}
+daily_crime <- daily_crime |>
+  mutate(weekday = wday(date, label = TRUE))
+
+daily_crime |>
+  count(offense)
+```
+
+**Answer this question:** We'll look at stolen vehicles and domestic violence. Before you run any more code, which day do you think is highest for each? Why?
+
+ANSWER HERE
+
+### Task 3: Stolen vehicles
+
+Calculate the average number of stolen vehicles for each day of the week, with a 95% confidence interval. These are the same steps you used in Lab 9, with one addition: `group_by()`. Replace the REPLACE_ME values.
+
+```{r}
+stolen_vehicles <- daily_crime |>
+  filter(offense == "Stolen Vehicle") |>
+  group_by(REPLACE_ME) |>
+  summarize(
+    days = n(),
+    average = mean(final_count),
+    margin_error = qt(0.975, df = days - 1) * sd(final_count) / sqrt(REPLACE_ME),
+    ci_lower = average - REPLACE_ME,
+    ci_upper = average + REPLACE_ME
+  )
+
+stolen_vehicles
+```
+
+Now chart it. You don't need to change this code.
+
+```{r}
+ggplot(stolen_vehicles, aes(x = weekday, y = average)) +
+  geom_errorbar(aes(ymin = ci_lower, ymax = ci_upper), width = 0.2, color = "gray50") +
+  geom_point(size = 3, color = "steelblue") +
+  expand_limits(y = 0) +
+  labs(
+    title = "Stolen Vehicles by Day of the Week",
+    subtitle = "Average per day, with 95% confidence intervals",
+    x = NULL,
+    y = "Average per day",
+    caption = "Source: Prince George's County Police daily crime reports, March-November 2026"
+  ) +
+  theme_minimal()
+```
+
+**Answer this question:** Which day has the highest average, and which has the lowest? Do their intervals overlap? Would you report that there's a worst day for vehicle theft?
+
+ANSWER HERE
+
+### Task 4: Domestic violence
+
+This category covers assaults and nonfatal shootings that police classified as domestic. Copy your code from Task 3 and change it to do the same calculation for `"Domestic Violence"`. Save the result as `domestic_violence`.
+
+```{r}
+
+```
+
+Now copy the chart code and change it to show `domestic_violence`. Don't forget the title.
+
+```{r}
+
+```
+
+**Answer this question:** Which day is highest? Which days have intervals that *don't* overlap with it? Which one comes close enough that you'd be careful?
+
+ANSWER HERE
+
+### Task 5: Is it a story?
+
+Here's a guide to comparing two confidence intervals:
+
+* **If they don't overlap,** the difference is probably real, not just chance.
+* **If they do overlap,** be careful. There might be no difference, or there might be one that this data can't confirm. In Week 11 you'll learn a more precise way to check.
+
+**Question 1:** Compare your two charts. Which one supports a story about a worst day of the week, and which doesn't? Use at least one interval from each to explain why.
+
+ANSWER HERE
+
+**Question 2:** Your colleague looks at the stolen vehicle numbers and writes the headline "Friday Is Car Thieves' Favorite Day." What would you tell them?
+
+ANSWER HERE
+
+### Task 6: Don't trust the first number
+
+The police department updates its counts as more reports come in. Let's compare the first count published for each day with the last one.
+
+```{r}
+daily_crime |>
+  group_by(offense) |>
+  summarize(
+    first_total = sum(first_count),
+    final_total = sum(final_count)
+  ) |>
+  mutate(pct_change = (REPLACE_ME - REPLACE_ME) / REPLACE_ME * 100) |>
+  arrange(desc(pct_change))
+```
+
+**Question 1:** Which type of crime changed the most, and which the least? Why might that be?
+
+ANSWER HERE
+
+**Question 2:** On a Tuesday morning, a police spokesperson says vehicle thefts "fell sharply" on Monday. Why should that make you suspicious, and what would you ask?
+
+ANSWER HERE
+
+**Question 3:** Would a confidence interval have warned you about this problem? Explain what the margin of error does and doesn't cover.
+
+ANSWER HERE
+
+### Task 7: Write it up
+
+**Question 1:** Write a headline and a one-paragraph lede answering your editor's question. Use at least two numbers and make the uncertainty clear without using the phrase "confidence interval."
+
+Domestic violence stories involve real people in danger, so take care with the wording. Avoid language that makes it sound routine or inevitable, and don't suggest a cause that the data can't show.
+
+ANSWER HERE
+
+**Question 2:** This data only includes crimes that were reported to police. How could that affect what you wrote? Who would you interview to help explain the pattern?
+
+ANSWER HERE
+
+When you are finished, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

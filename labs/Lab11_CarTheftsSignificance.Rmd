@@ -163,13 +163,15 @@ PUT ANSWERS HERE
 
 ### Task 5: Putting it all together (7 points)
 
-You now have three pieces of evidence: the confidence intervals from last week, the significance test from this assignment, and the effect size.
+You now have three pieces of evidence: the significance test from Task 2, the confidence intervals from Task 3 and the effect size from Task 4.
 
-1. In Part 1, your editor asked "just tell me if car thefts are going up or down". Now you have significance testing. Write 2-3 sentences telling your editor the answer, using all three pieces of evidence (CI, p-value, and effect size).
+One caution: a t-test assumes each observation is independent. Months aren't, because a high month tends to be followed by another high month. That means the real uncertainty is larger than the p-value suggests.
+
+1. Your editor says, "Just tell me if car thefts are going up or down." Write 2-3 sentences telling your editor the answer, using all three pieces of evidence (CI, p-value, and effect size).
 
 PUT ANSWERS HERE
 
-2. Write a headline and a 2-3 sentence lede for a story about car thefts in Prince George's County. Unlike the response times story from class (where the effect was negligible and the headline needed to be cautious), this is a case where the data strongly supports a clear conclusion. Your writing should reflect that — but still note the limitations (correlation vs. causation, what else might explain the decline).
+2. Write a headline and a 2-3 sentence lede for a story about car thefts in Prince George's County. Unlike the response times story from class (where the effect was negligible and the headline needed to be cautious), this is a case where the data strongly supports a clear conclusion. Your writing should reflect that — but still note the limitations (correlation vs. causation, what else might explain the decline, and the caution above).
 
 PUT ANSWERS HERE
 

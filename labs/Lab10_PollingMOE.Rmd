@@ -239,7 +239,7 @@ cat("Is the difference significant? ", ifelse(diff > combined_moe, "YES", "NO"),
 ```
 
 ### Reflection Question 4:
-Two polls from the same week show different approval ratings. Based on the confidence intervals, are these polls actually contradicting each other, or could both be accurate snapshots of public opinion? How would you explain this to your editor?
+These two polls were taken within days of each other. Based on the confidence intervals, could sampling error alone explain the gap between them? If not, what else could? Look at who was surveyed (the `population` column in `national_polls`), who did the polling and when. How would you explain this to your editor?
 
 ANSWER HERE
 

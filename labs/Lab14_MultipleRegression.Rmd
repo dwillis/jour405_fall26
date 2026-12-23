@@ -117,7 +117,7 @@ ANSWER HERE
 
 ```{r}
 # Build initial model with all predictors
-initial_model <- lm(turnout ~ income + 
+initial_model <- lm(turnout ~ population + income + pct_bachelors_higher +
                    pct_unemployed + median_age + pct_white, data = md_turnout)
 summary(initial_model)
 
@@ -125,21 +125,21 @@ summary(initial_model)
 
 ## Task 3: Model Refinement (5 points)
 
-Create three alternative models by adding or removing variables to see if we can improve the model's performance. Turnout will always be the dependent variable, but you should alter the independent variables by removing or adding some. Then compare the models using adjusted R-squared values. Are any of the models significantly better than the others?
+Create three alternative models by removing variables to see if we can improve the model's performance. Turnout will always be the dependent variable, but each model should use a different set of independent variables. Then compare the models using adjusted R-squared values. Did any model with fewer variables do as well as or better than the full model? What does that tell you about adding more variables?
 
 ANSWER HERE
 
 ```{r}
 # Model 2
-model2 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model2 <- lm(turnout ~ REPLACE_ME, data = md_turnout)
 summary(model2)
 
 # Model 3
-model3 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model3 <- lm(turnout ~ REPLACE_ME, data = md_turnout)
 summary(model3)
 
 # Model 4
-model4 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model4 <- lm(turnout ~ REPLACE_ME, data = md_turnout)
 summary(model4)
 
 # Compare models

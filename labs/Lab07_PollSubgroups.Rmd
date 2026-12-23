@@ -1,0 +1,260 @@
+---
+title: "Lab 7: Can You Trust a Poll's Subgroups?"
+name: REPLACE WITH YOUR NAME
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+**Due:** Start this lab in class on Thursday and finish it by Monday at 11:59 p.m. Push it to GitHub and submit the file's URL in ELMS.
+
+## Review
+
+On Tuesday we covered **sampling and the central limit theorem**. Answer these briefly before starting the lab.
+
+**R1.** What is the difference between a population and a sample?
+
+ANSWER HERE
+
+**R2.** What does the central limit theorem say about the means of many samples?
+
+ANSWER HERE
+
+**R3.** Why do bigger samples give more reliable estimates?
+
+ANSWER HERE
+
+**R4.** In the Monty Hall problem, why does switching doors improve your odds?
+
+ANSWER HERE
+
+**R skill.** Run the code below twice. Then add `set.seed(405)` as the first line and run it twice more. What changed, and why does `set.seed()` matter for reproducible work?
+
+```{r}
+sample(1:100, 5)
+```
+
+## Lab
+
+It's the fall of 2028. A campaign sends you a poll of 400 voters and points to one number: **74% of White Evangelicals back the Republican candidate.** In 2024 the figure was about 80%. Your editor wants a headline: "White Evangelicals Drift From GOP."
+
+Is that a story?
+
+In class, you simulated polls to estimate one number for the whole country. But reporters often care about the groups *inside* a poll: young voters, Latino voters, White Evangelicals. In this lab you'll find out how far you can trust those numbers.
+
+Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
+
+### Task 1: Load the tidyverse
+
+```{r}
+
+```
+
+### Task 2: Load the data and keep the voters
+
+This is the same survey we used in class, the 2024 Cooperative Election Study. In the `vote_2024` column, 1 means the person voted for Kamala Harris and 2 means Donald Trump. We'll keep only those two groups and add a column that is `TRUE` for Trump voters.
+
+```{r}
+ces <- read_csv("https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/ces_2024_religion.csv")
+
+voters <- ces |>
+  filter(vote_2024 %in% c(1, 2)) |>
+  mutate(trump = vote_2024 == 2)
+
+nrow(voters)
+```
+
+For this lab, we'll pretend these voters are the entire electorate. **They're our population.** That means we know the true answers, which a real pollster never does.
+
+(These are raw survey responses, so the overall numbers won't match the actual election results. We'll see how pollsters deal with that when we cover weighting.)
+
+### Task 3: Find the true answers
+
+Calculate Trump's share among all voters, then among White Evangelicals only. Replace the REPLACE_ME with the group's name, in quotes, exactly as it appears in the `trad` column.
+
+```{r}
+true_overall <- mean(voters$trump)
+
+evangelicals <- voters |>
+  filter(trad == REPLACE_ME)
+
+true_evangelical <- mean(evangelicals$trump)
+
+true_overall
+true_evangelical
+nrow(evangelicals) / nrow(voters)
+```
+
+**Answer this question:** What share of all voters backed Trump? What share of White Evangelicals did? About what percentage of our voters are White Evangelicals?
+
+ANSWER HERE
+
+### Task 4: Take one poll
+
+Now be the pollster. Pick your own four-digit number for `set.seed()` and draw a poll of 400 voters.
+
+```{r}
+set.seed(REPLACE_ME)
+
+my_poll <- voters |>
+  slice_sample(n = REPLACE_ME)
+
+# Everyone in the poll
+my_poll |>
+  summarize(people = n(), trump_share = mean(trump))
+
+# Only the White Evangelicals in the poll
+my_poll |>
+  filter(trad == "White Evangelical") |>
+  summarize(people = n(), trump_share = mean(trump))
+```
+
+**Answer this question:** How many White Evangelicals ended up in your poll of 400? Compare both of your estimates with the true answers from Task 3. Which one was closer? Compare with a classmate: did they get the same result?
+
+ANSWER HERE
+
+### Task 5: Take 1,000 polls
+
+One poll can get lucky or unlucky, so let's do what we did in class and run 1,000 of them. This function takes a poll, then records Trump's share among everyone and among one group. You don't need to change this code.
+
+```{r}
+simulate_polls <- function(group, poll_size, n_polls = 1000) {
+  map(1:n_polls, \(i) {
+    poll <- slice_sample(voters, n = poll_size)
+    in_group <- poll$trad == group
+    tibble(
+      group_size = sum(in_group),
+      everyone = mean(poll$trump),
+      group_only = mean(poll$trump[in_group])
+    )
+  }) |>
+    list_rbind()
+}
+
+set.seed(405)
+polls_400 <- simulate_polls("White Evangelical", 400)
+
+polls_400
+```
+
+Each row is one poll. Let's chart them.
+
+```{r}
+polls_400 |>
+  pivot_longer(c(everyone, group_only), names_to = "who", values_to = "trump_share") |>
+  mutate(who = if_else(who == "everyone", "All voters", "White Evangelicals only")) |>
+  ggplot(aes(x = trump_share, fill = who)) +
+  geom_histogram(binwidth = 0.01, color = "white") +
+  facet_wrap(~who, ncol = 1) +
+  scale_x_continuous(labels = scales::percent) +
+  labs(
+    title = "Same Polls, Very Different Precision",
+    subtitle = "Trump's share in 1,000 simulated polls of 400 voters",
+    x = "Trump's share",
+    y = "Number of polls",
+    caption = "Source: 2024 Cooperative Election Study"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+**Answer this question:** Both histograms come from the same 1,000 polls. How are their shapes different, and why?
+
+ANSWER HERE
+
+### Task 6: Measure the spread
+
+Let's put numbers on that. `quantile()` finds percentiles, which you used in Week 4. The 2.5th and 97.5th percentiles mark off the middle 95% of the polls.
+
+```{r}
+polls_400 |>
+  summarize(
+    typical_group_size = median(group_size),
+    everyone_low = quantile(everyone, 0.025),
+    everyone_high = quantile(everyone, 0.975),
+    group_low = quantile(group_only, 0.025),
+    group_high = quantile(group_only, 0.975)
+  )
+```
+
+**Answer this question:** Complete this sentence: "In a poll of 400 voters, the estimate for White Evangelicals usually lands between ___% and ___%, even though the true figure is ___%." How does that range compare with the one for all voters?
+
+ANSWER HERE
+
+### Task 7: Is it a story?
+
+Go back to the campaign's poll: 400 voters, and 74% support among White Evangelicals. In our simulation **nothing has changed**. True support is about 80% in every one of these polls. How often would a poll show 74% or lower anyway? Replace the REPLACE_ME with 0.74.
+
+```{r}
+polls_400 |>
+  summarize(share_at_or_below = mean(group_only <= REPLACE_ME))
+```
+
+**Answer this question:** How often did a poll show a drop that wasn't real? Does that prove support *hasn't* dropped? What would you tell your editor about the headline?
+
+ANSWER HERE
+
+### Task 8: Try a bigger poll
+
+Most national polls talk to about 1,000 people. Replace the REPLACE_ME with 1000.
+
+```{r}
+set.seed(405)
+polls_1000 <- simulate_polls("White Evangelical", REPLACE_ME)
+
+polls_1000 |>
+  summarize(
+    typical_group_size = median(group_size),
+    group_low = quantile(group_only, 0.025),
+    group_high = quantile(group_only, 0.975),
+    share_at_or_below = mean(group_only <= 0.74)
+  )
+```
+
+**Answer this question:** How much did the bigger poll help? Would a result of 74% be more convincing now? Why?
+
+ANSWER HERE
+
+### Task 9: Pick a smaller group
+
+White Evangelicals are one of the larger groups in this survey. Here are the rest.
+
+```{r}
+voters |>
+  count(trad, sort = TRUE) |>
+  mutate(per_1000_voters = round(n / sum(n) * 1000))
+```
+
+Pick a group with fewer than 50 people per 1,000 voters. Replace the REPLACE_ME with its name, in quotes.
+
+```{r}
+my_group <- REPLACE_ME
+
+set.seed(405)
+polls_my_group <- simulate_polls(my_group, 1000)
+
+polls_my_group |>
+  summarize(
+    true_share = mean(voters$trump[voters$trad == my_group]),
+    typical_group_size = median(group_size),
+    group_low = quantile(group_only, 0.025, na.rm = TRUE),
+    group_high = quantile(group_only, 0.975, na.rm = TRUE)
+  )
+```
+
+**Answer this question:** Which group did you pick, and how wide is its range? Would you publish a number for this group from a single poll of 1,000 people? If you needed to report on this group, what could you do instead?
+
+ANSWER HERE
+
+### Task 10: Write it up
+
+**Question 1:** Write a short note to your editor (3-4 sentences) about the "White Evangelicals Drift From GOP" headline. Use at least two numbers from your simulations, and avoid statistical jargon.
+
+ANSWER HERE
+
+**Question 2:** List three questions you'd ask the campaign before reporting its number. At least one should be about something *other* than the size of the poll.
+
+ANSWER HERE
+
+When you are finished, save your work, switch to GitHub Desktop, then add, commit and push your changes to GitHub and submit the URL of the notebook in ELMS.

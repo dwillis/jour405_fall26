@@ -45,13 +45,13 @@ In class, you simulated polls to estimate one number for the whole country. But 
 
 Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
 
-### Task 1: Load the tidyverse
+### Task 1: Load the tidyverse (1 point)
 
 ```{r}
 
 ```
 
-### Task 2: Load the data and keep the voters
+### Task 2: Load the data and keep the voters (1 point)
 
 This is the same survey we used in class, the 2024 Cooperative Election Study. In the `vote_2024` column, 1 means the person voted for Kamala Harris and 2 means Donald Trump. We'll keep only those two groups and add a column that is `TRUE` for Trump voters.
 
@@ -69,7 +69,7 @@ For this lab, we'll pretend these voters are the entire electorate. **They're ou
 
 (These are raw survey responses, so the overall numbers won't match the actual election results. We'll see how pollsters deal with that when we cover weighting.)
 
-### Task 3: Find the true answers
+### Task 3: Find the true answers (2 points)
 
 Calculate Trump's share among all voters, then among White Evangelicals only. Replace the REPLACE_ME with the group's name, in quotes, exactly as it appears in the `trad` column.
 
@@ -90,7 +90,7 @@ nrow(evangelicals) / nrow(voters)
 
 ANSWER HERE
 
-### Task 4: Take one poll
+### Task 4: Take one poll (3 points)
 
 Now be the pollster. Pick your own four-digit number for `set.seed()` and draw a poll of 400 voters.
 
@@ -114,7 +114,7 @@ my_poll |>
 
 ANSWER HERE
 
-### Task 5: Take 1,000 polls
+### Task 5: Take 1,000 polls (2 points)
 
 One poll can get lucky or unlucky, so let's do what we did in class and run 1,000 of them. This function takes a poll, then records Trump's share among everyone and among one group. You don't need to change this code.
 
@@ -163,7 +163,7 @@ polls_400 |>
 
 ANSWER HERE
 
-### Task 6: Measure the spread
+### Task 6: Measure the spread (3 points)
 
 Let's put numbers on that. `quantile()` finds percentiles, which you used in Week 4. The 2.5th and 97.5th percentiles mark off the middle 95% of the polls.
 
@@ -182,7 +182,7 @@ polls_400 |>
 
 ANSWER HERE
 
-### Task 7: Is it a story?
+### Task 7: Is it a story? (3 points)
 
 Go back to the campaign's poll: 400 voters, and 74% support among White Evangelicals. In our simulation **nothing has changed**. True support is about 80% in every one of these polls. How often would a poll show 74% or lower anyway? Replace the REPLACE_ME with 0.74.
 
@@ -195,7 +195,7 @@ polls_400 |>
 
 ANSWER HERE
 
-### Task 8: Try a bigger poll
+### Task 8: Try a bigger poll (2 points)
 
 Most national polls talk to about 1,000 people. Replace the REPLACE_ME with 1000.
 
@@ -216,7 +216,7 @@ polls_1000 |>
 
 ANSWER HERE
 
-### Task 9: Pick a smaller group
+### Task 9: Pick a smaller group (3 points)
 
 White Evangelicals are one of the larger groups in this survey. Here are the rest.
 
@@ -247,7 +247,7 @@ polls_my_group |>
 
 ANSWER HERE
 
-### Task 10: Write it up
+### Task 10: Write it up (5 points)
 
 **Question 1:** Write a short note to your editor (3-4 sentences) about the "White Evangelicals Drift From GOP" headline. Use at least two numbers from your simulations, and avoid statistical jargon.
 

@@ -14,7 +14,7 @@ Your editor has a follow-up: **Is crime worse on weekends?** This time you have 
 
 Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
 
-### Task 1: Load the tidyverse and the data
+### Task 1: Load the tidyverse and the data (1 point)
 
 Load the tidyverse, then load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/pg_daily_crime_2026.csv into a dataframe called `daily_crime`. It's the same file you used in HW9: daily counts from police reports for March through November 2026.
 
@@ -33,7 +33,7 @@ daily_crime |>
   count(day_type)
 ```
 
-### Task 2: State your hypotheses
+### Task 2: State your hypotheses (2 points)
 
 Start with domestic violence.
 
@@ -45,7 +45,7 @@ Start with domestic violence.
 
 ANSWER HERE
 
-### Task 3: Compare the averages
+### Task 3: Compare the averages (2 points)
 
 Replace the REPLACE_ME values to calculate the average and standard deviation of `final_count` for each type of day.
 
@@ -66,7 +66,7 @@ domestic |>
 
 ANSWER HERE
 
-### Task 4: Run the t-test
+### Task 4: Run the t-test (3 points)
 
 In class, we compared one group with a known number. Here we're comparing two groups, so we use a two-sample t-test. The formula `final_count ~ day_type` means "compare `final_count` across the two types of day." Replace the REPLACE_ME with the name of the dataframe from Task 3.
 
@@ -84,7 +84,7 @@ ANSWER HERE
 
 ANSWER HERE
 
-### Task 5: Calculate the effect size
+### Task 5: Calculate the effect size (2 points)
 
 This is the same Cohen's d function we used in class. You don't need to change it.
 
@@ -108,7 +108,7 @@ calculate_cohens_d(
 
 ANSWER HERE
 
-### Task 6: Stolen vehicles
+### Task 6: Stolen vehicles (2 points)
 
 Now do the same for `"Stolen Vehicle"`: create a dataframe called `stolen`, run the t-test and calculate Cohen's d. Copy your code from above and change what you need to.
 
@@ -120,7 +120,7 @@ Now do the same for `"Stolen Vehicle"`: create a dataframe called `stolen`, run 
 
 ANSWER HERE
 
-### Task 7: A close call
+### Task 7: A close call (2 points)
 
 Do it one more time for `"Assault"`. (The police reports count these separately from domestic violence.)
 
@@ -136,7 +136,7 @@ ANSWER HERE
 
 ANSWER HERE
 
-### Task 8: What could go wrong?
+### Task 8: What could go wrong? (3 points)
 
 **Question 1:** You chose to test weekends *after* seeing HW9's chart, which showed that Sundays were high. Why could that make a result look stronger than it is? How could you check whether the pattern holds up?
 
@@ -150,7 +150,7 @@ ANSWER HERE
 
 ANSWER HERE
 
-### Task 9: Write it up
+### Task 9: Write it up (3 points)
 
 Write a headline and a one-paragraph lede answering your editor's question. "Crime" is too broad a word for what you found, so be specific. Include the size of the difference, and don't use the terms "p-value," "statistically significant" or "Cohen's d."
 

@@ -14,7 +14,7 @@ The answer is called the **central limit theorem**, and it's the reason a poll o
 
 Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
 
-### Task 1: Load the tidyverse and the data
+### Task 1: Load the tidyverse and the data (1 point)
 
 Load the tidyverse, then load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/mandms.csv into a dataframe called `mandms`.
 
@@ -24,7 +24,7 @@ Load the tidyverse, then load the data from https://raw.githubusercontent.com/dw
 
 Each row is one sample drawn from a bowl of M&Ms, like the ones you drew in class. It has the number of red candies, the number of black candies and the total. We'll use `total`, which is how many candies were in the sample, and treat these 100 rows as our whole population.
 
-### Task 2: Look at the population
+### Task 2: Look at the population (2 points)
 
 Replace the REPLACE_ME values to calculate the mean and standard deviation of `total`.
 
@@ -55,7 +55,7 @@ ggplot(mandms, aes(x = total)) +
 
 ANSWER HERE
 
-### Task 3: Take one small sample
+### Task 3: Take one small sample (2 points)
 
 Pick your own four-digit number for `set.seed()`, then sample five rows.
 
@@ -71,7 +71,7 @@ mandms |>
 
 ANSWER HERE
 
-### Task 4: Take 1,000 small samples
+### Task 4: Take 1,000 small samples (2 points)
 
 Let's do that 1,000 times and save the average from each one. `replicate()` repeats a piece of code, as it did in the CampusRobberies and polling activities. `replace = TRUE` puts each row back after it's drawn, so every draw is made from the full population. You don't need to change this code.
 
@@ -105,7 +105,7 @@ ggplot(averages_5, aes(x = average)) +
 
 ANSWER HERE
 
-### Task 5: Take bigger samples
+### Task 5: Take bigger samples (3 points)
 
 Now copy the first block of code from Task 4 and change it to take 1,000 samples of **30**. Save the result as `averages_30`, and change the label to `"Samples of 30"`.
 
@@ -135,7 +135,7 @@ bind_rows(averages_5, averages_30) |>
 
 ANSWER HERE
 
-### Task 6: Predict the spread
+### Task 6: Predict the spread (4 points)
 
 The standard deviation of all those averages has a name: the **standard error**. It tells you how far off a sample's average usually is. You don't need 1,000 samples to find it, because there's a formula: the population's standard deviation divided by the square root of the sample size.
 
@@ -161,7 +161,7 @@ ANSWER HERE
 
 ANSWER HERE
 
-### Task 7: Put it in your own words
+### Task 7: Put it in your own words (6 points)
 
 **Question 1:** The population didn't look like a bell curve, but the averages did. Explain the central limit theorem to a friend who has never taken statistics. Use your M&Ms results as the example, and keep it to three or four sentences.
 

@@ -39,13 +39,13 @@ But "typical" is trickier than it sounds. For some measures the mean describes m
 
 Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
 
-### Task 1: Load the tidyverse
+### Task 1: Load the tidyverse (1 point)
 
 ```{r}
 
 ```
 
-### Task 2: Load the data
+### Task 2: Load the data (1 point)
 
 Load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/spotify_2020.csv into a dataframe called `spotify`, then run `glimpse()` on it.
 
@@ -63,7 +63,7 @@ We'll use three of the columns:
 
 ANSWER HERE
 
-### Task 3: Summarize danceability
+### Task 3: Summarize danceability (2 points)
 
 Calculate the mean, median and standard deviation of `danceability` in a single `summarize()`.
 
@@ -75,7 +75,7 @@ Calculate the mean, median and standard deviation of `danceability` in a single 
 
 ANSWER HERE
 
-### Task 4: Chart it
+### Task 4: Chart it (2 points)
 
 Make a histogram of `danceability` with a red line for the mean and blue lines one standard deviation above and below it. Use the code from the CarThefts activity as your guide. The scores only run from 0 to 1, so you'll need a much smaller `binwidth`: try 0.05.
 
@@ -87,7 +87,7 @@ Make a histogram of `danceability` with a red line for the mean and blue lines o
 
 ANSWER HERE
 
-### Task 5: How many songs are "typical"?
+### Task 5: How many songs are "typical"? (3 points)
 
 In a normal distribution, about 68% of values fall within one standard deviation of the mean. Let's see how close danceability comes. Replace the REPLACE_ME values with the column name.
 
@@ -104,7 +104,7 @@ spotify |>
 
 ANSWER HERE
 
-### Task 6: Now try speechiness
+### Task 6: Now try speechiness (3 points)
 
 First calculate the mean, median and standard deviation of `speechiness`.
 
@@ -134,7 +134,7 @@ spotify |>
 
 ANSWER HERE
 
-### Task 7: When the standard deviation misleads
+### Task 7: When the standard deviation misleads (3 points)
 
 Let's use the mean and standard deviation to describe speechiness anyway, and see what happens. You don't need to change this code.
 
@@ -151,7 +151,7 @@ spotify |>
 
 ANSWER HERE
 
-### Task 8: Who's in the tail?
+### Task 8: Who's in the tail? (2 points)
 
 The songs in a long tail are often where the story is. Use `arrange()` and `desc()` to sort the songs by speechiness, use `select()` to keep `name`, `artists` and `speechiness`, and show the top 10 with `head(10)`.
 
@@ -163,7 +163,7 @@ The songs in a long tail are often where the story is. Use `arrange()` and `desc
 
 ANSWER HERE
 
-### Task 9: Your turn: popularity
+### Task 9: Your turn: popularity (3 points)
 
 Do the same work for `popularity` on your own: calculate the mean, median and standard deviation, then make a histogram. Popularity runs from 0 to 100, so choose a `binwidth` that makes sense.
 
@@ -175,7 +175,7 @@ Do the same work for `popularity` on your own: calculate the mean, median and st
 
 ANSWER HERE
 
-### Task 10: Mean or median?
+### Task 10: Mean or median? (5 points)
 
 **Question 1:** For each of the three measures, would you use the mean or the median to describe a typical song? Give a reason for each.
 

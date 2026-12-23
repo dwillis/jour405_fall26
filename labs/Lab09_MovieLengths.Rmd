@@ -42,13 +42,13 @@ Then you'll do something reporters almost never get to do: find out whether your
 
 Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
 
-### Task 1: Load the tidyverse
+### Task 1: Load the tidyverse (1 point)
 
 ```{r}
 
 ```
 
-### Task 2: Load the movies
+### Task 2: Load the movies (1 point)
 
 This data comes from IMDb and lists movies from 2024 through 2026. Many are obscure, so we'll keep only the ones that at least 1,000 IMDb users have rated and that have a running time listed. **Those movies are our population.**
 
@@ -66,7 +66,7 @@ Don't calculate the average length of all the movies yet. We'll get there in Tas
 
 ANSWER HERE
 
-### Task 3: Draw your own sample
+### Task 3: Draw your own sample (2 points)
 
 Everyone in class should have a *different* sample. Pick any four-digit number (not 1234, and not the same one as your neighbor) and put it in `set.seed()`. That makes your sample random but repeatable: you'll get the same movies every time you run this block. Then set the sample size to 40.
 
@@ -83,7 +83,7 @@ my_sample
 
 ANSWER HERE
 
-### Task 4: Calculate the margin of error
+### Task 4: Calculate the margin of error (3 points)
 
 These are the same steps we used for sleep on Tuesday. Replace the REPLACE_ME values.
 
@@ -104,7 +104,7 @@ my_stats
 
 ANSWER HERE
 
-### Task 5: Build your confidence interval
+### Task 5: Build your confidence interval (2 points)
 
 Replace the REPLACE_ME values.
 
@@ -121,7 +121,7 @@ my_stats |>
 
 **Add your lower and upper bounds to the class list.** We'll use everyone's in Task 7.
 
-### Task 6: Check two claims
+### Task 6: Check two claims (3 points)
 
 - Your editor says: "The average movie is two hours long."
 - A film critic says: "The average movie is still about 90 minutes."
@@ -142,7 +142,7 @@ claims |>
 
 ANSWER HERE
 
-### Task 7: Were you right?
+### Task 7: Were you right? (5 points)
 
 Usually this is where a reporter has to stop. But we have the whole population, so we can look up the answer.
 
@@ -203,7 +203,7 @@ ggplot(many_samples, aes(y = sample, color = result)) +
 
 ANSWER HERE
 
-### Task 8: Get a bigger sample
+### Task 8: Get a bigger sample (3 points)
 
 Now suppose you had time to look up 160 movies, four times as many. Replace the REPLACE_ME with 160.
 
@@ -228,7 +228,7 @@ bind_rows(my_stats, bigger_stats) |>
 
 ANSWER HERE
 
-### Task 9: Write it up
+### Task 9: Write it up (5 points)
 
 **Question 1:** Write a headline and a one-paragraph lede answering your editor's question. For this one, pretend you never saw the true average: use only your own sample of 40, and include the margin of error or the interval.
 

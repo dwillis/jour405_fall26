@@ -16,7 +16,7 @@ The data comes from the county police department's daily crime reports for March
 
 Fill in values where you see REPLACE_ME, and write your answers where you see ANSWER HERE.
 
-### Task 1: Load the tidyverse and the data
+### Task 1: Load the tidyverse and the data (1 point)
 
 Load the tidyverse, then load the data from https://raw.githubusercontent.com/dwillis/jour405/refs/heads/main/data/pg_daily_crime_2026.csv into a dataframe called `daily_crime`.
 
@@ -33,7 +33,7 @@ The columns are:
 
 We'll use `final_count` for now, and come back to `first_count` in Task 6.
 
-### Task 2: Make a guess
+### Task 2: Make a guess (1 point)
 
 This code adds the day of the week and counts the days for each type of crime.
 
@@ -49,7 +49,7 @@ daily_crime |>
 
 ANSWER HERE
 
-### Task 3: Stolen vehicles
+### Task 3: Stolen vehicles (4 points)
 
 Calculate the average number of stolen vehicles for each day of the week, with a 95% confidence interval. These are the same steps you used in Lab 9, with one addition: `group_by()`. Replace the REPLACE_ME values.
 
@@ -89,7 +89,7 @@ ggplot(stolen_vehicles, aes(x = weekday, y = average)) +
 
 ANSWER HERE
 
-### Task 4: Domestic violence
+### Task 4: Domestic violence (4 points)
 
 This category covers assaults and nonfatal shootings that police classified as domestic. Copy your code from Task 3 and change it to do the same calculation for `"Domestic Violence"`. Save the result as `domestic_violence`.
 
@@ -107,7 +107,7 @@ Now copy the chart code and change it to show `domestic_violence`. Don't forget 
 
 ANSWER HERE
 
-### Task 5: Is it a story?
+### Task 5: Is it a story? (4 points)
 
 Here's a guide to comparing two confidence intervals:
 
@@ -122,7 +122,7 @@ ANSWER HERE
 
 ANSWER HERE
 
-### Task 6: Don't trust the first number
+### Task 6: Don't trust the first number (6 points)
 
 The police department updates its counts as more reports come in. Let's compare the first count published for each day with the last one.
 
@@ -149,7 +149,7 @@ ANSWER HERE
 
 ANSWER HERE
 
-### Task 7: Write it up
+### Task 7: Write it up (5 points)
 
 **Question 1:** Write a headline and a one-paragraph lede answering your editor's question. Use at least two numbers and make the uncertainty clear without using the phrase "confidence interval."
 

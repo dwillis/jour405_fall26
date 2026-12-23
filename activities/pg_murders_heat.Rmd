@@ -32,7 +32,7 @@ pg_murders_heat |> summarize(correlation = cor(murders, temperature, method="pea
 pg_murders_heat |> 
   ggplot() +
   geom_point(aes(x=temperature, y=murders, label=month)) +
-  geom_smooth(aes(x=temperature, y=murders, method="lm"))
+  geom_smooth(aes(x=temperature, y=murders), method="lm")
 
 ```
 
@@ -45,7 +45,7 @@ pg_murders_heat |>
   ggplot() +
   geom_point(aes(x=temperature, y=murders)) +
   geom_text(aes(x=temperature, y=murders, label=month), size = 5) +
-  geom_smooth(aes(x=temperature, y=murders, method="lm"))
+  geom_smooth(aes(x=temperature, y=murders), method="lm")
 
 ```
 

@@ -64,7 +64,7 @@ geom_text(aes(x = temperature, y = murders, label = month))
 
 ```
 # The code correctly calculates a correlation:
-cor(murders, temperature)  # returns 0.7
+cor(murders, temperature)  # returns about 0.58
 
 # But saying "heat causes murders" goes beyond what the data shows.
 # Correlation shows an association, not a cause-and-effect relationship.
